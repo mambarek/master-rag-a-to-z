@@ -81,7 +81,7 @@ def show(answer):
 
 def tokens(client, tokenizer):
     print("Split with the tokenizer of qwen3:")
-    for text in (QUESTION, "Wie viele Urlaubstage habe ich?", "reimbursement"):
+    for text in (QUESTION, "reimbursement", "£1,500"):
         pieces = split(tokenizer, text)
         words = len(text.split())
         print(text)
