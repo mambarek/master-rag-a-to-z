@@ -3,12 +3,12 @@
 ## Locations
 
 Northwind has two locations: the head office in Bristol on the Harbourside and an
-office in Leeds. Both offices are open on weekdays from 7 am to 8 pm.
+office in Leeds. Both offices are open on weekdays from 07:00 to 20:00.
 
 ## Booking a Desk
 
 Neither office has fixed desks. You book a desk in the "DeskPick" app, at most two
-weeks in advance. If you have not checked in by 10 am, you lose the booking.
+weeks in advance. If you have not checked in by 10:00, you lose the booking.
 
 ## Meeting Rooms
 

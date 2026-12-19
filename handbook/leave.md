@@ -15,16 +15,16 @@ of your head of department.
 
 ## Sickness Absence
 
-Report to your team by 9 am on the first day. From the fourth day we need a fit
+Report to your team by 09:00 on the first day. From the fourth day we need a fit
 note from your doctor. Upload the fit note as a photo in the HR portal; you do not
 need to send the original.
 
 ## Sick Children
 
-If your child under twelve is ill, report to your team by 9 am, just as you would
-for your own sickness. Upload the note from your child's doctor in the HR portal.
-Northwind continues to pay your salary for up to five days a year of caring for a
-sick child.
+If your child under twelve is ill, report to your team by 09:00, just as you
+would for your own sickness. Upload the note from your child's doctor in the HR
+portal. Northwind continues to pay your salary for up to five days a year of
+caring for a sick child.
 
 ## Special Leave
 

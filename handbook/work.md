@@ -2,8 +2,8 @@
 
 ## Flexitime
 
-Core hours are between 10 am and 3 pm. Before and after that you plan your working
-day freely. On Fridays core hours end at 1 pm.
+Core hours are between 10:00 and 15:00. Before and after that you plan your
+working day freely. On Fridays core hours end at 13:00.
 
 ## Time Recording
 
