@@ -1,0 +1,110 @@
+# Master RAG from A to Z
+
+Code for the Udemy course **"RAG from A to Z: Master Retrieval-Augmented Generation"**.
+
+In the course you build, step by step, an assistant that answers questions about your own documents: with
+sources, with an honest "That is not in the handbook" and with measurable quality. The example is the handbook of
+the fictional company Northwind.
+
+Every folder belongs to a lesson and contains the code from the video, an exercise and the solution.
+
+## Setup (lesson 1.2)
+
+1. **Install uv** ([instructions](https://docs.astral.sh/uv/getting-started/installation/)):
+
+   Mac and Linux:
+   ```bash
+   curl -LsSf https://astral.sh/uv/install.sh | sh
+   ```
+   Windows (PowerShell):
+   ```powershell
+   powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+   ```
+
+2. **Get the code and create the environment:**
+   ```bash
+   git clone https://github.com/mambarek/master-rag-a-to-z.git
+   cd master-rag-a-to-z
+   uv sync
+   ```
+
+3. **Choose a language model**, local or in the cloud. The code speaks the OpenAI-compatible interface, so both
+   work the same way.
+
+   *Local with [Ollama](https://ollama.com/download)* (recommended: 16 GB of RAM):
+   ```bash
+   ollama pull qwen3:8b
+   ```
+   Set the context length to 4,096 tokens (4k), as measured in the course: in the Ollama app under Settings with
+   the slider, or when you start it in the terminal with `OLLAMA_CONTEXT_LENGTH=4096 ollama serve`. Otherwise newer
+   versions choose more depending on your graphics memory, and your results differ from the measurements.
+
+4. **Set environment variables** (they only apply in the current terminal).
+
+   Mac and Linux, local with Ollama:
+   ```bash
+   export LLM_BASE_URL=http://localhost:11434/v1
+   export LLM_MODEL=qwen3:8b
+   export LLM_API_KEY=ollama
+   ```
+   Windows (PowerShell):
+   ```powershell
+   $env:LLM_BASE_URL="http://localhost:11434/v1"
+   $env:LLM_MODEL="qwen3:8b"
+   $env:LLM_API_KEY="ollama"
+   ```
+   Ollama does not need a key, but the library expects some text. In the cloud you set the address, the model name
+   and the key of your provider. **Never write the key into the code or commit it.**
+
+   More convenient, because it applies in every terminal and in the notebooks: the file `.env`. Copy the template
+   and enter your values; the code loads them with `load_dotenv()` from the package `python-dotenv`.
+   ```bash
+   cp .env.example .env
+   ```
+   Windows (PowerShell): `Copy-Item .env.example .env`. The file `.env` is listed in `.gitignore` and never goes
+   into the repository. Variables set in the terminal take precedence over the file.
+
+   Optional: `LLM_EXTRA_BODY` as JSON for special settings of your server. In `.env.example` it switches off the
+   thinking phase of qwen3 on Ollama, so that small local models answer fluently. Not needed if your server already
+   runs the model without a thinking phase; leave it out for the cloud.
+
+5. **Check:**
+   ```bash
+   uv run 01-setup/check.py
+   ```
+   On the first start the embedding model [`BAAI/bge-m3`](https://huggingface.co/BAAI/bge-m3) downloads (MIT
+   licence, a little over 2 GB). If everything works, you see an answer from the language model and
+   "Embedding model: 1024 numbers".
+
+## Qdrant (from lesson 4.1)
+
+From section 4 on, the vectors live in the vector database [Qdrant](https://qdrant.tech/documentation/). It runs
+locally in [Docker](https://docs.docker.com/get-started/get-docker/). Everything it needs is in
+`docker-compose.yml`; start it in the course folder:
+```bash
+docker compose up -d
+```
+Then Qdrant is at `http://localhost:6333` and its web interface at `http://localhost:6333/dashboard`. Stop it with
+`docker compose stop`, continue with `docker compose start`; the data stays in the volume `qdrant_data`. If Qdrant
+runs somewhere else, set `QDRANT_URL` (in the terminal or in `.env`).
+
+## Notebooks
+
+Open the folder `master-rag-a-to-z` in VS Code and choose the environment `.venv` as the notebook kernel. The
+notebooks are in the folder of their lesson; files like `handbook/` are right next to them.
+
+## Lessons
+
+| Lesson | Folder | Content |
+|---|---|---|
+| 1.2 Setup | `01-setup` | `check.py`: checks the language model and the embedding model |
+| 1.3 What RAG is and what it's for | `01-setup` | `terms.py`: tokens, context window, temperature, knowledge cutoff and hallucination on your own model (the first start downloads the tokenizer of qwen3, about 11 MB) |
+| 1.4 Architecture and building blocks | `01-setup` | `building_blocks.py`: `pipelines` builds the index once and then answers questions, with the time per stage; `models` shows what a different embedding model does (the first time `--download`, about 570 MB) |
+
+More lessons follow as the course grows.
+
+## Notes
+
+- Answers from language models vary. Your output can differ from the video.
+- Code and texts were created with AI assistance and reviewed by the course author.
+- Licence: [MIT](LICENSE). The handbook of the company Northwind is entirely fictional.
