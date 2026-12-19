@@ -1,0 +1,14 @@
+{
+  "as_of": "2026-03-01",
+  "owner": "Travel Office",
+  "entries": [
+    {
+      "absence": "more than eight hours",
+      "amount_gbp": 14
+    },
+    {
+      "absence": "full day",
+      "amount_gbp": 28
+    }
+  ]
+}

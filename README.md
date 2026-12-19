@@ -104,6 +104,8 @@ notebooks are in the folder of their lesson; files like `handbook/` are right ne
 | 2.2 Embeddings and similarity search | `02-rag-by-hand/2.2-embeddings` | measure similarity, search the handbook |
 | 2.3 Loading and splitting documents | `02-rag-by-hand/2.3-documents` | split by headings and by sentences, with overlap |
 | 2.4 Prompt, answer, sources | `02-rag-by-hand/2.4-answer` | `rag.py`: the first knowledge assistant with sources |
+| 2.5 Tokens and the context budget | `02-rag-by-hand/2.5-context-budget` | `budget.py`: `count` shows where the tokens in the prompt go (counted locally, checked by the server); `chunks`, `time`; `too-long` shows what happens when the answer has no room left; `budget` reserves room for the answer and fills the rest with the best chunks |
+| 2.6 Loading other sources | `02-rag-by-hand/2.6-other-sources` | `sources.py`: clean and measure a PDF (`pdf`, `measure`, with the test set from 3.1); Word, HTML, database and table as sections with metadata (`files`); a small website with robots.txt, crawler and API (`web`); everything together without duplicates (`all`); optional `with_docling.py` (about 1.1 GB of packages) |
 
 More lessons follow as the course grows.
 

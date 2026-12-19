@@ -22,7 +22,7 @@ day we need a fit note from your doctor.
 
 ## Expenses
 
-Travel expenses: Submit receipts within four weeks. Standard Class rail travel
+Travel expenses: Submit receipts within four weeks. Standard class rail travel
 is reimbursed in full.
 
 ## IT

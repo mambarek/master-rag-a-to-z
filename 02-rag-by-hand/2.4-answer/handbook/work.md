@@ -12,5 +12,5 @@ abroad you need written approval in advance.
 
 ## Travel Expenses
 
-Submit receipts within four weeks. Standard Class rail travel is reimbursed in
+Submit receipts within four weeks. Standard class rail travel is reimbursed in
 full.
