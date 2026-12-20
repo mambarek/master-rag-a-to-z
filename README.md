@@ -109,6 +109,7 @@ notebooks are in the folder of their lesson; files like `handbook/` are right ne
 | 3.1 Building a test set | `03-measure-first/3.1-test-set` | test questions by hand and from the model (`suggest.py`), check script `check_test_set.py` |
 | 3.2 Measuring retrieval | `03-measure-first/3.2-retrieval` | `measure.py`: hit rate, MRR and nDCG; test set with everyday questions |
 | 3.3 Grading answers with an LLM judge | `03-measure-first/3.3-answers` | model as judge, judgement checked with Pydantic, checking the judge itself |
+| 3.4 Eval terms and tools | `03-measure-first/3.4-eval-terms` | optional with their own environment: `with_ragas.py` (four ragas metrics, `statements` shows the steps in between), `with_deepeval.py` (answers as pytest tests, five metrics); `side_by_side.py` compares judge, ragas and deepeval (results in `example/`, runs without the packages) |
 
 More lessons follow as the course grows.
 
