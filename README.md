@@ -106,6 +106,9 @@ notebooks are in the folder of their lesson; files like `handbook/` are right ne
 | 2.4 Prompt, answer, sources | `02-rag-by-hand/2.4-answer` | `rag.py`: the first knowledge assistant with sources |
 | 2.5 Tokens and the context budget | `02-rag-by-hand/2.5-context-budget` | `budget.py`: `count` shows where the tokens in the prompt go (counted locally, checked by the server); `chunks`, `time`; `too-long` shows what happens when the answer has no room left; `budget` reserves room for the answer and fills the rest with the best chunks |
 | 2.6 Loading other sources | `02-rag-by-hand/2.6-other-sources` | `sources.py`: clean and measure a PDF (`pdf`, `measure`, with the test set from 3.1); Word, HTML, database and table as sections with metadata (`files`); a small website with robots.txt, crawler and API (`web`); everything together without duplicates (`all`); optional `with_docling.py` (about 1.1 GB of packages) |
+| 3.1 Building a test set | `03-measure-first/3.1-test-set` | test questions by hand and from the model (`suggest.py`), check script `check_test_set.py` |
+| 3.2 Measuring retrieval | `03-measure-first/3.2-retrieval` | `measure.py`: hit rate, MRR and nDCG; test set with everyday questions |
+| 3.3 Grading answers with an LLM judge | `03-measure-first/3.3-answers` | model as judge, judgement checked with Pydantic, checking the judge itself |
 
 More lessons follow as the course grows.
 
