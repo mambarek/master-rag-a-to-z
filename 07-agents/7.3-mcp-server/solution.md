@@ -174,8 +174,13 @@ Measured on 21 December 2026 with ollmcp 0.35.1, thinking phase off with `/tm`, 
 
 What the measurement shows:
 - Without the resource the search does not help here. It finds sections that fit a question, but no section lists the
-  chapters, and the search came back empty. The resource gives the model the outline, and that is in no single
-  section.
+  chapters. The resource gives the model the outline, and that is in no single section.
+- Why the search came back empty shows `decide` in the lesson's folder, three times the same: the model sets
+  `in_handbook` to true, gives as evidence the three headings "Learning and Development › Mentoring", "IT and
+  Security › Installing Software" and "Learning and Development › Annual Review", and leaves the answer empty. The
+  headings are in the sources word for word, so the check lets it through, and an empty answer cites no source. Our
+  check tests the evidence, not whether there is an answer at all. One more condition in `decide`, an answer that is
+  not empty, would turn this into the usual "not in the handbook".
 - In no run does anything from `hr.md` show up, neither "Pay Bands" nor "Probation", "Written Warnings" or "Notice
   Periods". For the role `everyone` this chapter does not exist, and that is exactly what the model answers.
 - The physical copy of the handbook the model made up. The handbook says nothing about a printed copy. The search
