@@ -123,6 +123,20 @@ untouched. If you go on measuring with psycopg yourself: from the sixth run on, 
 server. In our test a later `SET enable_seqscan = off` on the same connection then had no effect any more.
 `with_pgvector.py` therefore sets its settings right when connecting, with a connection of its own per setting.
 
+## Hybrid search in Qdrant (lesson 4.8)
+
+Lesson 4.8 creates a second collection `handbook_hybrid` in Qdrant (`uv run python index.py` in the lesson folder);
+`handbook` stays as it is. The Qdrant server computes BM25 itself, so no further package is needed. Part 7 uses the
+learned weights of bge-m3: on its first start `m3_sparse.py` loads the file `sparse_linear.pt` (3.5 KB) from the
+official model repository, once, with a network. If you have set `HF_HUB_OFFLINE=1`, start this first run without
+the variable. Depending on your computer (graphics unit or only CPU), single ranks and with them the numbers can
+differ by one question.
+Part 6 is optional and shows word forms in OpenSearch. It runs in Docker with a `docker-compose.yml` of its own in
+the lesson folder; start `docker compose up -d` there. The image needs a little over 1.3 GB, the server 512 MB of
+memory for Java. It is reachable only on your computer (port 9200) and runs without sign-in, only for the course. If
+OpenSearch runs somewhere else, set `OPENSEARCH_URL` (line in `.env.example`). Stop it with `docker compose stop`,
+delete everything with `docker compose down`, both in the lesson folder; Qdrant stays untouched.
+
 ## Notebooks
 
 Open the folder `master-rag-a-to-z` in VS Code and choose the environment `.venv` as the notebook kernel. The
@@ -152,6 +166,7 @@ notebooks are in the folder of their lesson; files like `handbook/` are right ne
 | 4.5 Comparing experiments, spotting noise | `04-improving-retrieval/4.5-experiments` | log every run with its settings, compare runs question by question, spot chance with a bootstrap |
 | 4.6 Choosing embedding and reranker models | `04-improving-retrieval/4.6-choosing-models` | candidates in `models.py`, one collection per model, runs with `--model` and `--reranker` compared question by question against bge-m3; `api_model.py` measures a model behind an OpenAI-compatible interface; `shrink.py`: fewer numbers (Matryoshka), int8 and binary by hand, binary quantization in Qdrant with rescoring |
 | 4.7 Vector databases compared | `04-improving-retrieval/4.7-vector-databases` | the same vectors in FAISS, Chroma and pgvector, each time against the exact search by hand; IVF next to HNSW (`with_faiss.py`), speed with 100,000 generated vectors (`speed.py`), filters in Chroma and in SQL |
+| 4.8 Hybrid search in Qdrant | `04-improving-retrieval/4.8-hybrid-qdrant` | the server computes BM25 (sparse vector and full-text index), fusion in the database against ours from 4.3, the constant k, English word forms (`forms.py`, optionally with OpenSearch in `with_opensearch.py`), learned weights with bge-m3 sparse (`m3_sparse.py`) |
 
 More lessons follow as the course grows.
 
