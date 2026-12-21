@@ -221,6 +221,7 @@ notebooks are in the folder of their lesson; files like `handbook/` are right ne
 | 7.1 Tool calling from scratch | `07-agents/7.1-tool-calling` | three tools with a schema from Pydantic, the loop by hand: the model asks for tools, our code runs them, acting only after asking the person |
 | 7.2 A search agent with LangChain | `07-agents/7.2-langchain-agent` | the same agent with `create_agent`: tools with `@tool`, the person in the context instead of the schema, round limit and question to the person as middleware, resuming after the question |
 | 7.3 The assistant as an MCP server | `07-agents/7.3-mcp-server` | the same three tools as an MCP server over stdio: the server asks the person itself (elicitation), the agent from 7.2 gets its tools from the server, a second program uses the same server, a file lock against double requests |
+| 7.4 Agentic RAG: check the hits, otherwise search again | `07-agents/7.4-crag` | Corrective RAG in the search tool: the model checks the first three hits, otherwise the first ten, otherwise it searches with a rephrased question, otherwise fallback; first by hand, then as a graph with LangGraph; measured without and with CRAG |
 
 More lessons follow as the course grows.
 
