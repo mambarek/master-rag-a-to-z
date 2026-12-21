@@ -212,6 +212,7 @@ notebooks are in the folder of their lesson; files like `handbook/` are right ne
 | 5.3 Prompt injection from documents | `05-reliable-answers/5.3-prompt-injection` | the model checks chunks before the search, suspicious ones go into quarantine, injection test and variants that get through; excursion: poisoned documents (false facts instead of instructions) and approving the files by checksum (`approve.py`, `poisoned.py`) |
 | 6.1 FastAPI with streaming | `06-production/6.1-fastapi-streaming` | a web API with one key per role, the answer as server-sent events only after the check, measuring honestly what the stream brings |
 | 6.2 Incremental indexing | `06-production/6.2-incremental-indexing` | a fingerprint as the ID, comparing with Qdrant using sets, a memory for the check: only what is new is embedded and checked |
+| 6.3 Tracing and evals as a quality gate | `06-production/6.3-tracing-evals` | a trace with spans for every request, the trace ID in the header, the test set as a gate: comparison with a reference, exit code 1 when red |
 
 More lessons follow as the course grows.
 

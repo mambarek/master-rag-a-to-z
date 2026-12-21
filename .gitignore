@@ -26,3 +26,7 @@ chroma_data/
 /06-production/6.1-fastapi-streaming/quarantine.json
 /06-production/6.2-incremental-indexing/quarantine.json
 /06-production/6.2-incremental-indexing/memory.json
+/06-production/6.3-tracing-evals/quarantine.json
+/06-production/6.3-tracing-evals/memory.json
+/06-production/6.3-tracing-evals/traces.jsonl
+/06-production/6.3-tracing-evals/reference.json
