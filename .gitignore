@@ -30,3 +30,6 @@ chroma_data/
 /06-production/6.3-tracing-evals/memory.json
 /06-production/6.3-tracing-evals/traces.jsonl
 /06-production/6.3-tracing-evals/reference.json
+/07-agents/7.1-tool-calling/leave_requests.jsonl
+/07-agents/7.1-tool-calling/quarantine.json
+/07-agents/7.1-tool-calling/memory.json
