@@ -211,6 +211,7 @@ notebooks are in the folder of their lesson; files like `handbook/` are right ne
 | 5.2 Permission filters before the search, with a leak test | `05-reliable-answers/5.2-permissions` | access per file, Qdrant and BM25 only with allowed chunks, leak test over the whole list with a counter-check |
 | 5.3 Prompt injection from documents | `05-reliable-answers/5.3-prompt-injection` | the model checks chunks before the search, suspicious ones go into quarantine, injection test and variants that get through; excursion: poisoned documents (false facts instead of instructions) and approving the files by checksum (`approve.py`, `poisoned.py`) |
 | 6.1 FastAPI with streaming | `06-production/6.1-fastapi-streaming` | a web API with one key per role, the answer as server-sent events only after the check, measuring honestly what the stream brings |
+| 6.2 Incremental indexing | `06-production/6.2-incremental-indexing` | a fingerprint as the ID, comparing with Qdrant using sets, a memory for the check: only what is new is embedded and checked |
 
 More lessons follow as the course grows.
 

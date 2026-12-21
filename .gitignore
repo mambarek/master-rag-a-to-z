@@ -24,3 +24,5 @@ chroma_data/
 /05-reliable-answers/5.3-prompt-injection/quarantine.json
 /05-reliable-answers/5.3-prompt-injection/approval.json
 /06-production/6.1-fastapi-streaming/quarantine.json
+/06-production/6.2-incremental-indexing/quarantine.json
+/06-production/6.2-incremental-indexing/memory.json
