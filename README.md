@@ -162,6 +162,14 @@ Lesson 4.11 creates the collection `rewrite_measure` in Qdrant. The rewrites of 
 writes a file of its own with your model (`LLM_*`), such as `rewrites_qwen3-8b.jsonl`; measure it with
 `REWRITES=rewrites_qwen3-8b.jsonl uv run python compare.py hyde`.
 
+Lesson 4.12 creates the collection `after_retrieval` in Qdrant. The answers are ready in `answers.jsonl` (generated
+automatically with qwen3:8b, not checked by hand), the judgements in `judgements.jsonl` (judge: a larger local
+model). `uv run python after_retrieval.py generate` writes a file of its own with your model, such as
+`answers_qwen3-8b.jsonl`; after an interruption it goes on with the missing ones. `uv run python judge.py judge`
+judges the answers with the model from `JUDGE_MODEL` (see `.env.example`) and writes `judgements_<judge>.jsonl`;
+beforehand it checks whether the judge reads the longest message whole. To measure, write `ANSWERS=…` and
+`JUDGEMENTS=…` in front of `uv run python compare.py`; only `compare.py costs` works without judgements.
+
 ## Notebooks
 
 Open the folder `master-rag-a-to-z` in VS Code and choose the environment `.venv` as the notebook kernel. The
@@ -195,6 +203,7 @@ notebooks are in the folder of their lesson; files like `handbook/` are right ne
 | 4.9 Chunking strategies compared | `04-improving-retrieval/4.9-chunking` | eight British employment laws as a second, larger collection with 64 questions; fixed size with overlap, recursive, semantic and by structure, all in tokens of bge-m3; compare sizes only at the same budget; count how many evidence sentences get cut; nine comparisons one by one and strictly, step by step; optionally with LangChain and LlamaIndex (`with_frameworks.py`) |
 | 4.10 More context per chunk | `04-improving-retrieval/4.10-more-context` | search small, deliver big (parent-child, in Qdrant with groups and lookup), sentence window, context sentences from the language model (contextual retrieval); all at the same budget with the same delivery rule, and counting whether the sentence before and after the evidence comes along; optionally with LangChain and LlamaIndex (`with_frameworks.py`) |
 | 4.11 Rewriting the question | `04-improving-retrieval/4.11-query-rewriting` | the language model rewrites the question before the search: rephrase, several versions (multi-query, RAG fusion), a preliminary answer first (HyDE), ask more generally (step-back); measured dense and with BM25, with the costs; optionally with LangChain and LlamaIndex (`with_frameworks.py`) |
+| 4.12 After retrieval | `04-improving-retrieval/4.12-after-retrieval` | what happens to the hits before the prompt: order of the chunks (lost in the middle, edges order), distractors, less context (smaller budget, sentence filter, selection by the model); 19 conditions, answered by qwen3:8b and graded by a judge, with tokens and seconds; optionally with LangChain and LlamaIndex (`with_frameworks.py`) |
 
 More lessons follow as the course grows.
 
