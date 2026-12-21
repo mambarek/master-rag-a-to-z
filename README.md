@@ -214,6 +214,7 @@ notebooks are in the folder of their lesson; files like `handbook/` are right ne
 | 6.2 Incremental indexing | `06-production/6.2-incremental-indexing` | a fingerprint as the ID, comparing with Qdrant using sets, a memory for the check: only what is new is embedded and checked |
 | 6.3 Tracing and evals as a quality gate | `06-production/6.3-tracing-evals` | a trace with spans for every request, the trace ID in the header, the test set as a gate: comparison with a reference, exit code 1 when red |
 | 7.1 Tool calling from scratch | `07-agents/7.1-tool-calling` | three tools with a schema from Pydantic, the loop by hand: the model asks for tools, our code runs them, acting only after asking the person |
+| 7.2 A search agent with LangChain | `07-agents/7.2-langchain-agent` | the same agent with `create_agent`: tools with `@tool`, the person in the context instead of the schema, round limit and question to the person as middleware, resuming after the question |
 
 More lessons follow as the course grows.
 
