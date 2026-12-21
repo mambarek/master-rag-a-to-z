@@ -20,3 +20,6 @@ chroma_data/
 /04-improving-retrieval/4.11-query-rewriting/rewrites_*.jsonl
 /04-improving-retrieval/4.12-after-retrieval/answers_*.jsonl
 /04-improving-retrieval/4.12-after-retrieval/judgements_*.jsonl
+/05-reliable-answers/5.1-citations/answers.jsonl
+/05-reliable-answers/5.3-prompt-injection/quarantine.json
+/05-reliable-answers/5.3-prompt-injection/approval.json
