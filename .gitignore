@@ -35,6 +35,13 @@ chroma_data/
 /06-production/6.4-langfuse/traces.jsonl
 /06-production/6.4-langfuse/reference.json
 /06-production/6.4-langfuse/langfuse.env
+/06-production/6.5-cost-latency-caching/quarantine.json
+/06-production/6.5-cost-latency-caching/memory.json
+/06-production/6.5-cost-latency-caching/traces.jsonl
+/06-production/6.5-cost-latency-caching/reference.json
+/06-production/6.5-cost-latency-caching/models.jsonl
+/06-production/6.5-cost-latency-caching/tools_cache/
+/06-production/6.5-cost-latency-caching/traces.jsonl.new
 /07-agents/7.1-tool-calling/leave_requests.jsonl
 /07-agents/7.1-tool-calling/quarantine.json
 /07-agents/7.1-tool-calling/memory.json
