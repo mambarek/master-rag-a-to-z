@@ -193,6 +193,14 @@ time about 50 packages, among them the English model of spaCy). Both sets with p
 language model; all items are made up: emails under `example.com` and `example.org`, phone numbers from the ranges
 Ofcom keeps for TV and radio drama, IBANs with `XXXX` as the bank code or the well-known example IBAN.
 
+In lesson 6.7 the folder starts with the test set from 6.6, so that in part 5 you see the same numbers as in the
+video. The corrected version is in `correction/test_set.jsonl`; part 5 copies it over `test_set.jsonl` and creates the
+new reference with `uv run python gate.py --reference --run run_before.json`. Runs (`run*.json`) and the reference
+stay local. Part 3 briefly changes `handbook/work.md` (from `06-production/6.3-tracing-evals/change/`); afterwards you
+restore the file in the folder of the lesson with `git checkout -- ../../handbook/work.md`, without indexing again.
+Part 6 changes one line in `RULES` (`assistant.py`); the repository keeps the old line, and the exercise starts from
+the state without this change (`git checkout -- assistant.py`).
+
 In lesson 7.3 a second program uses our MCP server: [ollmcp](https://github.com/jonigl/mcp-client-for-ollama), a chat
 in the terminal for Ollama. It is not part of the project. Start it in the folder `07-agents/7.3-mcp-server` with
 `uvx --from mcp-client-for-ollama==0.35.1 ollmcp --servers-json ollmcp.json --model qwen3:8b` and then type `/tm`:
@@ -241,6 +249,7 @@ notebooks are in the folder of their lesson; files like `handbook/` are right ne
 | 6.4 Tracing with Langfuse (optional) | `06-production/6.4-langfuse` | running Langfuse yourself with Docker Compose, the same spans also sent to Langfuse, traces in the browser as a tree and a timeline |
 | 6.5 Cost, latency, caching | `06-production/6.5-cost-latency-caching` | where the time in the model goes, prefix caching in the model server, a cache for the same prompt, an answer cache for similar questions with a check step and its own state per role, smaller models through the gate; ready-made caches from LangChain (optional) |
 | 6.6 Data protection | `06-production/6.6-privacy` | what the assistant stores about people: vectors and response times reveal more than the text, a request for erasure in every place the script knows, the others named; finding personal data with rules, a language model and Presidio (optional), measured on a test set; traces masked and kept for a limited time, only questions and answers without personal data and without sensitive topics in the cache, a notice for the users |
+| 6.7 Systematic debugging | `06-production/6.7-debugging` | first the measurement, then the layers in order, the first error counts: the trace stores candidates, ranks and tokens, `debugging.py` checks one case layer by layer and counts all errors of a run, test corrections with a reason, one change measured question by question (better, worse, same) |
 | 7.1 Tool calling from scratch | `07-agents/7.1-tool-calling` | three tools with a schema from Pydantic, the loop by hand: the model asks for tools, our code runs them, acting only after asking the person |
 | 7.2 A search agent with LangChain | `07-agents/7.2-langchain-agent` | the same agent with `create_agent`: tools with `@tool`, the person in the context instead of the schema, round limit and question to the person as middleware, resuming after the question |
 | 7.3 The assistant as an MCP server | `07-agents/7.3-mcp-server` | the same three tools as an MCP server over stdio: the server asks the person itself (elicitation), the agent from 7.2 gets its tools from the server, a second program uses the same server, a file lock against double requests |
