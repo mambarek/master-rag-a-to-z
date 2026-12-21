@@ -16,3 +16,7 @@ hand-grades.jsonl
 experiments.jsonl
 chroma_data/
 /04-improving-retrieval/4.9-chunking/laws_new/
+/04-improving-retrieval/4.10-more-context/contexts_*.jsonl
+/04-improving-retrieval/4.11-query-rewriting/rewrites_*.jsonl
+/04-improving-retrieval/4.12-after-retrieval/answers_*.jsonl
+/04-improving-retrieval/4.12-after-retrieval/judgements_*.jsonl

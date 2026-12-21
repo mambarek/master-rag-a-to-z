@@ -149,6 +149,14 @@ it with every command; `handbook` and `handbook_hybrid` stay as they are. Every 
 variants anew, which takes a few seconds per variant, a little over 20 for the semantic ones. `with_frameworks.py`
 needs the extra `frameworks` (`uv sync --extra frameworks`).
 
+Lesson 4.10 uses the laws, the test set and the code from 4.9; its measurements create the collections `law_units`,
+`law_children` and `law_parents` in Qdrant and overwrite them with every command. The context sentences are ready in
+`contexts.jsonl`, generated automatically with qwen3:8b and not checked by hand. If you generate them anew with your
+own model (`uv run python context_sentences.py generate`, with `LLM_*` from `.env`), you get a file of its own per
+model, such as `contexts_qwen3-8b.jsonl`; after an interruption it goes on with the missing ones. The measurements
+always use `contexts.jsonl`: copy your file over it to measure with it; `git checkout contexts.jsonl` in the lesson
+folder brings back the included one.
+
 ## Notebooks
 
 Open the folder `master-rag-a-to-z` in VS Code and choose the environment `.venv` as the notebook kernel. The
@@ -180,6 +188,7 @@ notebooks are in the folder of their lesson; files like `handbook/` are right ne
 | 4.7 Vector databases compared | `04-improving-retrieval/4.7-vector-databases` | the same vectors in FAISS, Chroma and pgvector, each time against the exact search by hand; IVF next to HNSW (`with_faiss.py`), speed with 100,000 generated vectors (`speed.py`), filters in Chroma and in SQL |
 | 4.8 Hybrid search in Qdrant | `04-improving-retrieval/4.8-hybrid-qdrant` | the server computes BM25 (sparse vector and full-text index), fusion in the database against ours from 4.3, the constant k, English word forms (`forms.py`, optionally with OpenSearch in `with_opensearch.py`), learned weights with bge-m3 sparse (`m3_sparse.py`) |
 | 4.9 Chunking strategies compared | `04-improving-retrieval/4.9-chunking` | eight British employment laws as a second, larger collection with 64 questions; fixed size with overlap, recursive, semantic and by structure, all in tokens of bge-m3; compare sizes only at the same budget; count how many evidence sentences get cut; nine comparisons one by one and strictly, step by step; optionally with LangChain and LlamaIndex (`with_frameworks.py`) |
+| 4.10 More context per chunk | `04-improving-retrieval/4.10-more-context` | search small, deliver big (parent-child, in Qdrant with groups and lookup), sentence window, context sentences from the language model (contextual retrieval); all at the same budget with the same delivery rule, and counting whether the sentence before and after the evidence comes along; optionally with LangChain and LlamaIndex (`with_frameworks.py`) |
 
 More lessons follow as the course grows.
 
