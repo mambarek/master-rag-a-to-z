@@ -1,0 +1,8 @@
+# Lesson 6.6, part 7 (optional): an environment of its own for Presidio, because Presidio needs
+# numpy below 2.5 and the course project uses 2.5.5. Python 3.12 as in the project: with newer
+# versions spaCy 3.8 fails while loading the English model. Run in the lesson's folder:
+#   uv run --no-project --python 3.12 --with-requirements presidio.txt python measure_detection.py presidio
+presidio-analyzer==2.2.366
+spacy==3.8.21
+pydantic==2.14.4
+en-core-web-md @ https://github.com/explosion/spacy-models/releases/download/en_core_web_md-3.8.0/en_core_web_md-3.8.0-py3-none-any.whl
