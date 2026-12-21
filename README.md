@@ -88,6 +88,21 @@ Then Qdrant is at `http://localhost:6333` and its web interface at `http://local
 `docker compose stop`, continue with `docker compose start`; the data stays in the volume `qdrant_data`. If Qdrant
 runs somewhere else, set `QDRANT_URL` (in the terminal or in `.env`).
 
+## Models in section 4
+
+From lesson 4.4 on, the reranker [`BAAI/bge-reranker-v2-m3`](https://huggingface.co/BAAI/bge-reranker-v2-m3)
+(Apache-2.0, a little over 2 GB) joins in. It downloads on its first start.
+
+Lesson 4.6 compares more models; each downloads on its first start:
+[`Qwen/Qwen3-Embedding-0.6B`](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) and
+[`Qwen/Qwen3-Reranker-0.6B`](https://huggingface.co/Qwen/Qwen3-Reranker-0.6B) (Apache-2.0, about 1.2 GB each),
+[`sentence-transformers/paraphrase-MiniLM-L12-v2`](https://huggingface.co/sentence-transformers/paraphrase-MiniLM-L12-v2)
+(Apache-2.0) and [`intfloat/e5-small-v2`](https://huggingface.co/intfloat/e5-small-v2) (MIT), about 0.13 GB each.
+[`Qwen/Qwen3-Embedding-4B`](https://huggingface.co/Qwen/Qwen3-Embedding-4B) (Apache-2.0, 8 GB, needs more than
+8 GB of free memory) is optional. Without a graphics unit the 4B model and the Qwen3 reranker are slow; a run can
+take several minutes. Every model gets its own collection in Qdrant (`handbook-<model>`); to tidy up, delete them in
+the dashboard (http://localhost:6333/dashboard). Keep `handbook` itself, later lessons need it.
+
 ## Notebooks
 
 Open the folder `master-rag-a-to-z` in VS Code and choose the environment `.venv` as the notebook kernel. The
@@ -115,6 +130,7 @@ notebooks are in the folder of their lesson; files like `handbook/` are right ne
 | 4.3 Hybrid search | `04-improving-retrieval/4.3-hybrid-search` | BM25 by hand, measure RRF and weighted fusion, find identifiers like F-24 |
 | 4.4 Reranking with a cross-encoder | `04-improving-retrieval/4.4-reranking` | a cross-encoder by hand, reorder the first 10 candidates, measure Hit@1 and time |
 | 4.5 Comparing experiments, spotting noise | `04-improving-retrieval/4.5-experiments` | log every run with its settings, compare runs question by question, spot chance with a bootstrap |
+| 4.6 Choosing embedding and reranker models | `04-improving-retrieval/4.6-choosing-models` | candidates in `models.py`, one collection per model, runs with `--model` and `--reranker` compared question by question against bge-m3; `api_model.py` measures a model behind an OpenAI-compatible interface; `shrink.py`: fewer numbers (Matryoshka), int8 and binary by hand, binary quantization in Qdrant with rescoring |
 
 More lessons follow as the course grows.
 
