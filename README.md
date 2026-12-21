@@ -173,6 +173,10 @@ beforehand it checks whether the judge reads the longest message whole. To measu
 From lesson 6.1 on, the assistant runs as a web API. It needs two keys of your own in `.env`, `API_KEY_EVERYONE` and
 `API_KEY_HR`; how to create them is in `.env.example`.
 
+Lesson 6.4 is optional: Langfuse needs about 4 GB of memory. If you want to join in, get the package with
+`uv sync --extra langfuse` and, in the folder `06-production/6.4-langfuse`, first run `uv run python set_up.py`,
+then `docker compose up -d`. Everything else is in `docker-compose.yml`.
+
 ## Notebooks
 
 Open the folder `master-rag-a-to-z` in VS Code and choose the environment `.venv` as the notebook kernel. The
@@ -213,6 +217,7 @@ notebooks are in the folder of their lesson; files like `handbook/` are right ne
 | 6.1 FastAPI with streaming | `06-production/6.1-fastapi-streaming` | a web API with one key per role, the answer as server-sent events only after the check, measuring honestly what the stream brings |
 | 6.2 Incremental indexing | `06-production/6.2-incremental-indexing` | a fingerprint as the ID, comparing with Qdrant using sets, a memory for the check: only what is new is embedded and checked |
 | 6.3 Tracing and evals as a quality gate | `06-production/6.3-tracing-evals` | a trace with spans for every request, the trace ID in the header, the test set as a gate: comparison with a reference, exit code 1 when red |
+| 6.4 Tracing with Langfuse (optional) | `06-production/6.4-langfuse` | running Langfuse yourself with Docker Compose, the same spans also sent to Langfuse, traces in the browser as a tree and a timeline |
 | 7.1 Tool calling from scratch | `07-agents/7.1-tool-calling` | three tools with a schema from Pydantic, the loop by hand: the model asks for tools, our code runs them, acting only after asking the person |
 | 7.2 A search agent with LangChain | `07-agents/7.2-langchain-agent` | the same agent with `create_agent`: tools with `@tool`, the person in the context instead of the schema, round limit and question to the person as middleware, resuming after the question |
 

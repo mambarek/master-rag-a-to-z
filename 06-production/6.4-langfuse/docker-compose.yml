@@ -1,0 +1,147 @@
+# Langfuse for lesson 6.4, self-hosted. Optional: needs about 4 GB of memory.
+# Set up once:   uv run python set_up.py   writes langfuse.env with random values
+# Start:         docker compose up -d       (in this folder)
+# Web interface: http://localhost:3000
+# Stop:          docker compose stop        the data stays in the volumes
+# Delete all:    docker compose down -v     all traces, too!
+#
+# Based on: docker-compose.yml from github.com/langfuse/langfuse, Langfuse 4, as of 12/2026.
+# Changed: ports only for this computer (127.0.0.1) and only those the browser needs;
+# all secrets in langfuse.env (not in the repository); telemetry off.
+
+name: rag-course-langfuse
+
+x-langfuse-env: &langfuse-env
+  NEXTAUTH_URL: http://localhost:3000
+  TELEMETRY_ENABLED: "false"
+  LANGFUSE_ENABLE_EXPERIMENTAL_FEATURES: "false"
+  CLICKHOUSE_MIGRATION_URL: clickhouse://clickhouse:9000
+  CLICKHOUSE_URL: http://clickhouse:8123
+  CLICKHOUSE_CLUSTER_ENABLED: "false"
+  LANGFUSE_USE_AZURE_BLOB: "false"
+  LANGFUSE_S3_EVENT_UPLOAD_BUCKET: langfuse
+  LANGFUSE_S3_EVENT_UPLOAD_REGION: auto
+  LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT: http://minio:9000
+  LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE: "true"
+  LANGFUSE_S3_EVENT_UPLOAD_PREFIX: events/
+  LANGFUSE_S3_MEDIA_UPLOAD_BUCKET: langfuse
+  LANGFUSE_S3_MEDIA_UPLOAD_REGION: auto
+  LANGFUSE_S3_MEDIA_UPLOAD_ENDPOINT: http://minio:9000
+  LANGFUSE_S3_MEDIA_UPLOAD_FORCE_PATH_STYLE: "true"
+  LANGFUSE_S3_MEDIA_UPLOAD_PREFIX: media/
+  LANGFUSE_S3_BATCH_EXPORT_ENABLED: "false"
+  REDIS_HOST: redis
+  REDIS_PORT: "6379"
+  REDIS_TLS_ENABLED: "false"
+
+services:
+  langfuse-web:  # the web interface and the API our code sends the spans to
+    image: docker.langfuse.com/langfuse/langfuse:4
+    depends_on: &depends
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+    ports:
+      - 127.0.0.1:3000:3000
+    env_file: langfuse.env
+    environment:
+      <<: *langfuse-env
+      # the browser loads media directly from MinIO, hence the outside address here
+      LANGFUSE_S3_MEDIA_UPLOAD_ENDPOINT: http://localhost:9090
+      LANGFUSE_S3_MEDIA_UPLOAD_INTERNAL_ENDPOINT: http://minio:9000
+      LANGFUSE_AI_GATEWAY_PUBLIC_URL: http://localhost:3031
+
+  langfuse-worker:  # processes the spans in the background and writes them to ClickHouse
+    image: docker.langfuse.com/langfuse/langfuse-worker:4
+    depends_on: *depends
+    env_file: langfuse.env
+    environment: *langfuse-env
+
+  langfuse-ai-gateway:  # for the playground in the web interface; not used in 6.4
+    image: docker.langfuse.com/langfuse/ai-gateway:4
+    depends_on:
+      - langfuse-web
+    ports:
+      - 127.0.0.1:3031:3031
+    env_file: langfuse.env
+    environment:
+      LANGFUSE_AI_GATEWAY_WEB_URL: ""
+      LANGFUSE_AI_GATEWAY_ALLOW_HTTP_WEB_URL: "true"
+      LANGFUSE_AI_GATEWAY_LISTEN_ADDRESS: 0.0.0.0:3031
+      LANGFUSE_AI_GATEWAY_ALLOW_MISSING_SERVICE_KEY: "true"
+      LANGFUSE_AI_GATEWAY_REDIS_URL: redis://redis:6379
+    stop_grace_period: 60s
+
+  clickhouse:  # the traces and spans
+    image: docker.io/clickhouse/clickhouse-server:26.3.62.3
+    user: "101:101"
+    env_file: langfuse.env
+    environment:
+      CLICKHOUSE_DB: default
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+      - clickhouse_logs:/var/log/clickhouse-server
+    healthcheck:
+      test: wget --no-verbose --tries=1 --spider http://localhost:8123/ping || exit 1
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 1s
+
+  minio:  # storage for files and a buffer for incoming spans
+    image: cgr.dev/chainguard/minio
+    entrypoint: sh
+    command: -c 'mkdir -p /data/langfuse && minio server --address ":9000" /data'
+    env_file: langfuse.env
+    ports:
+      - 127.0.0.1:9090:9000
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 1s
+      timeout: 5s
+      retries: 5
+      start_period: 1s
+
+  redis:  # queues between web and worker
+    image: docker.io/redis:7
+    # password from langfuse.env; $$ means: resolve it in the container, not in Compose
+    entrypoint: sh
+    command: >-
+      -c 'exec docker-entrypoint.sh redis-server --requirepass "$$REDIS_AUTH"
+      --maxmemory-policy noeviction'
+    env_file: langfuse.env
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 10s
+      retries: 10
+
+  postgres:  # organisation, projects, keys and users
+    image: docker.io/postgres:17
+    env_file: langfuse.env
+    environment:
+      TZ: UTC
+      PGTZ: UTC
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  clickhouse_data:
+  clickhouse_logs:
+  minio_data:
+  redis_data:
+  postgres_data:
