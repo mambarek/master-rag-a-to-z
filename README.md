@@ -220,8 +220,14 @@ notebooks are in the folder of their lesson; files like `handbook/` are right ne
 | 6.4 Tracing with Langfuse (optional) | `06-production/6.4-langfuse` | running Langfuse yourself with Docker Compose, the same spans also sent to Langfuse, traces in the browser as a tree and a timeline |
 | 7.1 Tool calling from scratch | `07-agents/7.1-tool-calling` | three tools with a schema from Pydantic, the loop by hand: the model asks for tools, our code runs them, acting only after asking the person |
 | 7.2 A search agent with LangChain | `07-agents/7.2-langchain-agent` | the same agent with `create_agent`: tools with `@tool`, the person in the context instead of the schema, round limit and question to the person as middleware, resuming after the question |
+| 7.3 The assistant as an MCP server | `07-agents/7.3-mcp-server` | the same three tools as an MCP server over stdio: the server asks the person itself (elicitation), the agent from 7.2 gets its tools from the server, a second program uses the same server, a file lock against double requests |
 
 More lessons follow as the course grows.
+
+In lesson 7.3 a second program uses our MCP server: [ollmcp](https://github.com/jonigl/mcp-client-for-ollama), a chat
+in the terminal for Ollama. It is not part of the project. Start it in the folder `07-agents/7.3-mcp-server` with
+`uvx --from mcp-client-for-ollama==0.35.1 ollmcp --servers-json ollmcp.json --model qwen3:8b` and then type `/tm`:
+it switches off the thinking phase, as `reasoning_effort` does in our own code.
 
 ## Notes
 
