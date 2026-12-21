@@ -1,0 +1,23 @@
+# Postgres with pgvector for lesson 4.7, optional. Everything in this folder:
+# Start:        docker compose up -d       the image needs a little over 500 MB on disk
+# Stop:         docker compose stop        the data stays in the volume pgvector_data
+# Delete all:   docker compose down -v     only pgvector, Qdrant stays untouched
+
+name: course-pgvector
+
+services:
+  pgvector:
+    image: pgvector/pgvector:1.0.0-pg18
+    container_name: pgvector
+    ports:
+      - "127.0.0.1:5433:5432"  # only on this computer; 5433 in case 5432 is already taken
+    environment:  # access only for the course
+      POSTGRES_USER: course
+      POSTGRES_PASSWORD: course
+      POSTGRES_DB: course
+    volumes:
+      - pgvector_data:/var/lib/postgresql  # from Postgres 18 on this path, without /data
+
+volumes:
+  pgvector_data:
+    name: pgvector_data

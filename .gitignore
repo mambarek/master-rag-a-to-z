@@ -14,3 +14,4 @@ cases.txt
 /03-measure-first/3.4-eval-terms/.deepeval/
 hand-grades.jsonl
 experiments.jsonl
+chroma_data/

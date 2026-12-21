@@ -103,6 +103,26 @@ Lesson 4.6 compares more models; each downloads on its first start:
 take several minutes. Every model gets its own collection in Qdrant (`handbook-<model>`); to tidy up, delete them in
 the dashboard (http://localhost:6333/dashboard). Keep `handbook` itself, later lessons need it.
 
+## Vector databases (lesson 4.7)
+
+Lesson 4.7 compares vector databases. Doing Chroma and pgvector yourself is optional; watching is enough for the
+comparison. If you join in, you need the group `vector-databases`: FAISS, Chroma and the access to Postgres with
+pgvector, 40 packages. Get them with `uv sync --extra vector-databases`. `uv sync` removes every extra you don't name;
+if you do other optional lessons as well, name all groups. Without `sync`, `uv run --extra vector-databases python …`
+works every time. FAISS 1.15.1 runs on macOS from version 14. Chroma stores its data in the folder `chroma_data/` of
+the lesson (not in the repository); the script switches off the usage data that older versions of Chroma send. For
+pgvector there is a `docker-compose.yml` of its own in the lesson folder; start it there:
+```bash
+docker compose up -d
+```
+Then Postgres 18 with pgvector 1.0.0 runs, reachable only on your computer, on port 5433 (in case a Postgres already
+runs on 5432). The image needs a little over 500 MB. User, password and database are called `course`, only for the
+course. If your Postgres runs somewhere else, set `PG_URL` (line in `.env.example`). Stop it with
+`docker compose stop`, delete everything with `docker compose down -v`, both in the lesson folder; Qdrant stays
+untouched. If you go on measuring with psycopg yourself: from the sixth run on, psycopg prepares a query on the
+server. In our test a later `SET enable_seqscan = off` on the same connection then had no effect any more.
+`with_pgvector.py` therefore sets its settings right when connecting, with a connection of its own per setting.
+
 ## Notebooks
 
 Open the folder `master-rag-a-to-z` in VS Code and choose the environment `.venv` as the notebook kernel. The
@@ -131,6 +151,7 @@ notebooks are in the folder of their lesson; files like `handbook/` are right ne
 | 4.4 Reranking with a cross-encoder | `04-improving-retrieval/4.4-reranking` | a cross-encoder by hand, reorder the first 10 candidates, measure Hit@1 and time |
 | 4.5 Comparing experiments, spotting noise | `04-improving-retrieval/4.5-experiments` | log every run with its settings, compare runs question by question, spot chance with a bootstrap |
 | 4.6 Choosing embedding and reranker models | `04-improving-retrieval/4.6-choosing-models` | candidates in `models.py`, one collection per model, runs with `--model` and `--reranker` compared question by question against bge-m3; `api_model.py` measures a model behind an OpenAI-compatible interface; `shrink.py`: fewer numbers (Matryoshka), int8 and binary by hand, binary quantization in Qdrant with rescoring |
+| 4.7 Vector databases compared | `04-improving-retrieval/4.7-vector-databases` | the same vectors in FAISS, Chroma and pgvector, each time against the exact search by hand; IVF next to HNSW (`with_faiss.py`), speed with 100,000 generated vectors (`speed.py`), filters in Chroma and in SQL |
 
 More lessons follow as the course grows.
 
