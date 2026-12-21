@@ -110,6 +110,11 @@ notebooks are in the folder of their lesson; files like `handbook/` are right ne
 | 3.2 Measuring retrieval | `03-measure-first/3.2-retrieval` | `measure.py`: hit rate, MRR and nDCG; test set with everyday questions |
 | 3.3 Grading answers with an LLM judge | `03-measure-first/3.3-answers` | model as judge, judgement checked with Pydantic, checking the judge itself |
 | 3.4 Eval terms and tools | `03-measure-first/3.4-eval-terms` | optional with their own environment: `with_ragas.py` (four ragas metrics, `statements` shows the steps in between), `with_deepeval.py` (answers as pytest tests, five metrics); `side_by_side.py` compares judge, ragas and deepeval (results in `example/`, runs without the packages) |
+| 4.1 A vector database with Qdrant | `04-improving-retrieval/4.1-qdrant` | store points, search just as well, search with filters |
+| 4.2 Structure-aware chunking with provenance | `04-improving-retrieval/4.2-structure-chunking` | cut at headings, measure honestly against fixed length, answer with the source |
+| 4.3 Hybrid search | `04-improving-retrieval/4.3-hybrid-search` | BM25 by hand, measure RRF and weighted fusion, find identifiers like F-24 |
+| 4.4 Reranking with a cross-encoder | `04-improving-retrieval/4.4-reranking` | a cross-encoder by hand, reorder the first 10 candidates, measure Hit@1 and time |
+| 4.5 Comparing experiments, spotting noise | `04-improving-retrieval/4.5-experiments` | log every run with its settings, compare runs question by question, spot chance with a bootstrap |
 
 More lessons follow as the course grows.
 
