@@ -1,0 +1,30 @@
+Source of the legal texts in this folder
+
+Origin:     https://www.legislation.gov.uk/<address>/data.xml (addresses in fetch_laws.py)
+Retrieved:  21 December 2026
+Converted with fetch_laws.py to Markdown (# Law, ## Part or heading, ### Regulation or
+Section n Title, paragraphs).
+
+Shortened: without introductory text, schedules, notes on amendments, repealed provisions
+and text that only changes other laws. Of the Working Time Regulations only Parts I and II,
+of Part X of the Employment Rights Act only the headings listed under KEEP in
+fetch_laws.py.
+
+Version according to the XML (revised text as in force on the date shown):
+  working_time.md            The Working Time Regulations 1998                    1 October 2026
+  maternity_leave.md         The Maternity and Parental Leave etc. Regulations 1999  6 April 2026
+  part_time.md               The Part-time Workers (Prevention of Less
+                             Favourable Treatment) Regulations 2000                1 October 2026
+  fixed_term.md              The Fixed-term Employees (Prevention of Less
+                             Favourable Treatment) Regulations 2002                1 October 2026
+  carers_leave.md            The Carer's Leave Regulations 2024                   as made
+  employment_particulars.md  Employment Rights Act 1996, Part I                   30 October 2026
+  unfair_dismissal.md        Employment Rights Act 1996, Part X                   30 October 2026
+  sick_pay.md                Social Security Contributions and Benefits Act 1992,
+                             Part XI (Statutory Sick Pay)                         8 July 2026
+
+Contains public sector information licensed under the Open Government Licence v3.0:
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+
+Practice text for the course, not legal advice. Changes that are not yet in force may be
+missing; for binding information the official version applies.

@@ -137,6 +137,18 @@ memory for Java. It is reachable only on your computer (port 9200) and runs with
 OpenSearch runs somewhere else, set `OPENSEARCH_URL` (line in `.env.example`). Stop it with `docker compose stop`,
 delete everything with `docker compose down`, both in the lesson folder; Qdrant stays untouched.
 
+## Chunking (lesson 4.9)
+
+Lesson 4.9 works with a second collection of texts: eight British employment laws from
+[legislation.gov.uk](https://www.legislation.gov.uk), turned into Markdown, in the folder `laws/` of the lesson
+(version dates and origin in `SOURCE.txt`; Open Government Licence v3.0; practice text, not legal advice). The
+questions in `test_set_laws.jsonl` fit exactly these versions; they are worded automatically, and evidence and anchor
+stand word for word in the law. `uv run python fetch_laws.py` loads the current versions into `laws_new/` and reports
+what has changed; `laws/` stays as it is. The measurements create the collection `law_chunks` in Qdrant and overwrite
+it with every command; `handbook` and `handbook_hybrid` stay as they are. Every command of `measure.py` embeds its
+variants anew, which takes a few seconds per variant, a little over 20 for the semantic ones. `with_frameworks.py`
+needs the extra `frameworks` (`uv sync --extra frameworks`).
+
 ## Notebooks
 
 Open the folder `master-rag-a-to-z` in VS Code and choose the environment `.venv` as the notebook kernel. The
@@ -167,6 +179,7 @@ notebooks are in the folder of their lesson; files like `handbook/` are right ne
 | 4.6 Choosing embedding and reranker models | `04-improving-retrieval/4.6-choosing-models` | candidates in `models.py`, one collection per model, runs with `--model` and `--reranker` compared question by question against bge-m3; `api_model.py` measures a model behind an OpenAI-compatible interface; `shrink.py`: fewer numbers (Matryoshka), int8 and binary by hand, binary quantization in Qdrant with rescoring |
 | 4.7 Vector databases compared | `04-improving-retrieval/4.7-vector-databases` | the same vectors in FAISS, Chroma and pgvector, each time against the exact search by hand; IVF next to HNSW (`with_faiss.py`), speed with 100,000 generated vectors (`speed.py`), filters in Chroma and in SQL |
 | 4.8 Hybrid search in Qdrant | `04-improving-retrieval/4.8-hybrid-qdrant` | the server computes BM25 (sparse vector and full-text index), fusion in the database against ours from 4.3, the constant k, English word forms (`forms.py`, optionally with OpenSearch in `with_opensearch.py`), learned weights with bge-m3 sparse (`m3_sparse.py`) |
+| 4.9 Chunking strategies compared | `04-improving-retrieval/4.9-chunking` | eight British employment laws as a second, larger collection with 64 questions; fixed size with overlap, recursive, semantic and by structure, all in tokens of bge-m3; compare sizes only at the same budget; count how many evidence sentences get cut; nine comparisons one by one and strictly, step by step; optionally with LangChain and LlamaIndex (`with_frameworks.py`) |
 
 More lessons follow as the course grows.
 

@@ -15,3 +15,4 @@ cases.txt
 hand-grades.jsonl
 experiments.jsonl
 chroma_data/
+/04-improving-retrieval/4.9-chunking/laws_new/
