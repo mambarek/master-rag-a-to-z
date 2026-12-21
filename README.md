@@ -206,6 +206,12 @@ in the terminal for Ollama. It is not part of the project. Start it in the folde
 `uvx --from mcp-client-for-ollama==0.35.1 ollmcp --servers-json ollmcp.json --model qwen3:8b` and then type `/tm`:
 it switches off the thinking phase, as `reasoning_effort` does in our own code.
 
+Lesson 8.5 is optional and needs nothing new. `cag.py` checks whether the handbook fits into the 4,096 tokens you
+set in the setup; if you set more, also change `CONTEXT` in `cag.py`. From the second question on, Ollama does not
+compute the same start again; it reports this as `cached_tokens`. Some cloud providers only cache from a minimum
+length of the prompt, and then it says 0 there. The profiles from `user_profile.py` are in the folder `profiles/` of
+the lesson and do not go into the repository.
+
 ## Notebooks
 
 Open the folder `master-rag-a-to-z` in VS Code and choose the environment `.venv` as the notebook kernel. The
@@ -254,6 +260,7 @@ notebooks are in the folder of their lesson; files like `handbook/` are right ne
 | 7.2 A search agent with LangChain | `07-agents/7.2-langchain-agent` | the same agent with `create_agent`: tools with `@tool`, the person in the context instead of the schema, round limit and question to the person as middleware, resuming after the question |
 | 7.3 The assistant as an MCP server | `07-agents/7.3-mcp-server` | the same three tools as an MCP server over stdio: the server asks the person itself (elicitation), the agent from 7.2 gets its tools from the server, a second program uses the same server, a file lock against double requests |
 | 7.4 Agentic RAG: check the hits, otherwise search again | `07-agents/7.4-crag` | Corrective RAG in the search tool: the model checks the first three hits, otherwise the first ten, otherwise it searches with a rephrased question, otherwise fallback; first by hand, then as a graph with LangGraph; measured without and with CRAG |
+| 8.5 Memory and CAG (optional) | `08-more-rag-types/8.5-memory-cag` | Cache-Augmented Generation: the whole handbook in the prompt, the server computes the same start only once; a memory across conversations as a profile with fixed fields, evidence, and deletion by command; the LangGraph store as the ready-made tool |
 
 More lessons follow as the course grows.
 
