@@ -170,6 +170,9 @@ judges the answers with the model from `JUDGE_MODEL` (see `.env.example`) and wr
 beforehand it checks whether the judge reads the longest message whole. To measure, write `ANSWERS=…` and
 `JUDGEMENTS=…` in front of `uv run python compare.py`; only `compare.py costs` works without judgements.
 
+From lesson 6.1 on, the assistant runs as a web API. It needs two keys of your own in `.env`, `API_KEY_EVERYONE` and
+`API_KEY_HR`; how to create them is in `.env.example`.
+
 ## Notebooks
 
 Open the folder `master-rag-a-to-z` in VS Code and choose the environment `.venv` as the notebook kernel. The
@@ -207,6 +210,7 @@ notebooks are in the folder of their lesson; files like `handbook/` are right ne
 | 5.1 Citations required, and "I don't know" | `05-reliable-answers/5.1-citations` | first the evidence, then the decision; the code checks the evidence word for word; counting inventions and refusals |
 | 5.2 Permission filters before the search, with a leak test | `05-reliable-answers/5.2-permissions` | access per file, Qdrant and BM25 only with allowed chunks, leak test over the whole list with a counter-check |
 | 5.3 Prompt injection from documents | `05-reliable-answers/5.3-prompt-injection` | the model checks chunks before the search, suspicious ones go into quarantine, injection test and variants that get through; excursion: poisoned documents (false facts instead of instructions) and approving the files by checksum (`approve.py`, `poisoned.py`) |
+| 6.1 FastAPI with streaming | `06-production/6.1-fastapi-streaming` | a web API with one key per role, the answer as server-sent events only after the check, measuring honestly what the stream brings |
 
 More lessons follow as the course grows.
 
