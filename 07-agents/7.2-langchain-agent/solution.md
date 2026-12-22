@@ -29,7 +29,7 @@ def find_request(person, start, requests=REQUESTS):
 After `request_leave`, the tool and the new entry in `TOOLS`:
 
 ```python
-@tool(description="Withdraws a leave request of the signed-in person, recognised by its "
+@tool(description="Withdraws a leave request of the signed-in person, recognized by its "
                   "first day. The person is asked beforehand.")
 def withdraw_request(start: date, runtime: ToolRuntime[Context]) -> str:
     context = runtime.context  # the middleware has already asked before the tool runs

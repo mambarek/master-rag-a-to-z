@@ -11,7 +11,7 @@ Preparation:
 
 Tasks:
 1. In `server.py`, inside `build_server`, build a tool `withdraw_request(start: date)` with `@mcp.tool` and a
-   description for the model in `description`. A request can be recognised by its first day, because two requests
+   description for the model in `description`. A request can be recognized by its first day, because two requests
    of the same person never overlap. Like `remaining_leave`, the tool knows who is signed in from `person`, fixed at
    the start of the server.
 2. The same rules apply as in 7.1 and 7.2:

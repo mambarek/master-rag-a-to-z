@@ -102,7 +102,7 @@ def inventory(client, terms):
 
 def erase(client, terms):
     """Traces without the hits, the cache completely: only then is the text gone from all of
-    Qdrant's files. The handbook is changed at the source and synchronised as in 6.2."""
+    Qdrant's files. The handbook is changed at the source and synchronized as in 6.2."""
     for path in TRACES.values():
         traces_without(path, terms)
     if client.collection_exists(CACHE):

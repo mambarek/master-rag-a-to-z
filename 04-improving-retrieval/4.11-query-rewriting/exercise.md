@@ -11,7 +11,7 @@ without a rewrite. Only when the search is unsure do we rewrite the question and
 
 1. Build two rankings per question: "BM25" (without a rewrite) and "BM25 HyDE" (question and HyDE passage). Both ways
    are in `compare.WAYS`; the object `compare.Search()` reads the laws, the questions and the rewrites.
-2. How do you recognise an unsure search? Take the highest BM25 score without a rewrite (`Search.words(question)`
+2. How do you recognize an unsure search? Take the highest BM25 score without a rewrite (`Search.words(question)`
    gives all the scores). If it is low, no chunk fits the question well.
 3. Set the threshold so that a quarter, half and three quarters of the questions lie below it (`numpy.quantile`).
    Below the threshold you take the list with HyDE, otherwise the one without.
@@ -21,6 +21,6 @@ without a rewrite. Only when the search is unsure do we rewrite the question and
 How many calls do you need for the largest part of the gain? And do the unsure questions gain more than the sure ones?
 
 Careful: we choose the threshold on the same 64 questions we measure on. The result is therefore rather too
-favourable. In a project you choose the threshold on other questions and then check it on the test set.
+favorable. In a project you choose the threshold on other questions and then check it on the test set.
 
 The solution is in `solution.md`, the code in `solution.py`.

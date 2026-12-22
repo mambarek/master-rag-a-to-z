@@ -68,7 +68,7 @@ def build_server(person, search, portal=PORTAL, requests=REQUESTS):
             match answer:
                 case AcceptedElicitation(data=Confirmation(yes=True)):  # only a clear yes
                     return as_text(submit(person, start, end, portal, requests))
-                case _:  # no, cancelled or yes: false
+                case _:  # no, canceled or yes: false
                     return as_text({"not_requested": NO})
 
     return mcp

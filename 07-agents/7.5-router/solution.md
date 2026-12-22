@@ -243,7 +243,7 @@ and, just before it, "The maximum duration allowed for the break is not specifie
 asked about.
 
 Where it could be prevented, and what that costs:
-1. **Summarise at the end.** One more call that merges the partial answers into one answer without repetitions and
+1. **Summarize at the end.** One more call that merges the partial answers into one answer without repetitions and
    keeps the source numbers. On the way `multi_step` that costs one model call per question; with our 8.1 calls in
    8.1 seconds, roughly one more second. The model may lose source numbers or leave something out. Only a measurement
    shows whether it pays off.

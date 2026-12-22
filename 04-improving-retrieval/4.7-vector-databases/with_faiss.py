@@ -18,7 +18,7 @@ def flat(vectors):
 
 
 def hnsw(vectors, m=32):
-    """Approximate: the graph from 4.1, every vector with up to m neighbours."""
+    """Approximate: the graph from 4.1, every vector with up to m neighbors."""
     index = faiss.IndexHNSWFlat(vectors.shape[1], m, faiss.METRIC_INNER_PRODUCT)
     index.add(vectors)
     return index
@@ -27,10 +27,10 @@ def hnsw(vectors, m=32):
 def ivf(vectors, lists):
     """Approximate: k-means splits the vectors into lists, only the nearest are searched."""
     numbers = vectors.shape[1]
-    centres = faiss.IndexFlatIP(numbers)  # finds the nearest centres for a question
-    index = faiss.IndexIVFFlat(centres, numbers, lists, faiss.METRIC_INNER_PRODUCT)
-    index.train(vectors)  # k-means: the centres of the lists
-    index.add(vectors)  # every vector goes into the list of its nearest centre
+    centers = faiss.IndexFlatIP(numbers)  # finds the nearest centers for a question
+    index = faiss.IndexIVFFlat(centers, numbers, lists, faiss.METRIC_INNER_PRODUCT)
+    index.train(vectors)  # k-means: the centers of the lists
+    index.add(vectors)  # every vector goes into the list of its nearest center
     return index
 
 

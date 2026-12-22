@@ -36,7 +36,7 @@ def grade(case, raw, sources):
             "content": content, "wrong_form": content and not is_supported}
 
 
-def summarise(rows, reference):
+def summarize(rows, reference):
     """Per model: passed, wrong form, ms per token, median time, changes."""
     return {"passed": sum(r["passed"] for r in rows), "questions": len(rows),
             "wrong_form": sum(r["wrong_form"] for r in rows),
@@ -149,7 +149,7 @@ def main():
     print(*HEADER, sep="\n")
     for model in args.models:
         rows = [r for r in everything if r["model"] == model]
-        print(table_row(model, summarise(rows, reference)))
+        print(table_row(model, summarize(rows, reference)))
         if numbers := worse_numbers(rows, reference):
             print(numbers_line(numbers))
 

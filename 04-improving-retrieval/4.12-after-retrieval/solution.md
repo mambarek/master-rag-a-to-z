@@ -11,12 +11,12 @@ does the context have on average?
 uv run python solution.py
 ```
 
-- `with_neighbours(keep)` gets `True` or `False` per sentence and looks at a small window for every sentence: the
+- `with_neighbors(keep)` gets `True` or `False` per sentence and looks at a small window for every sentence: the
   sentence before, the sentence itself and the sentence after. If one of them is `True`, the sentence stays. Slicing
   takes care of the edges: `keep[max(i - 1, 0):i + 2]` stops at the end of the list by itself, and `max` prevents a
   negative index from counting from the back at the first sentence.
-- `neighbour_filter()` works like `sentence_filter` in `after_retrieval.py`: the same parts from
-  `parts_within_budget`, the same sentence vectors, the same threshold. Only `with_neighbours` decides which sentences
+- `neighbor_filter()` works like `sentence_filter` in `after_retrieval.py`: the same parts from
+  `parts_within_budget`, the same sentence vectors, the same threshold. Only `with_neighbors` decides which sentences
   stay, instead of the comparison alone. The header line stays at the front, a part without a sentence above the
   threshold drops out completely.
 - `lines()` counts the evidence in the context and the tokens for four ways. The first three come unchanged from
@@ -29,13 +29,13 @@ Context (64 questions)   evidence in context  bge tokens avg
 budget 2,100                              56           1,897
 budget 1,100                              50             895
 sentences ≥ 0.50                          51           1,222
-with neighbour                            54           1,568
+with neighbor                             54           1,568
 ```
 
 ## Answers
 
-**Does the filter with neighbours lose the evidence less often?** Yes. It has the evidence sentence in the context for
-54 questions, the sentence filter alone for 51, the whole chunks for 56. The three questions that the neighbouring
+**Does the filter with neighbors lose the evidence less often?** Yes. It has the evidence sentence in the context for
+54 questions, the sentence filter alone for 51, the whole chunks for 56. The three questions that the neighboring
 sentence brings back all show the same reason: the evidence sentence lies just below the threshold, and a sentence
 right next to it lies clearly above it.
 
@@ -47,12 +47,12 @@ right next to it lies clearly above it.
 - Line 62 (as a fixed-term employee, being told about permanent jobs): the evidence lies at 0.48, the sentence before
   it at 0.56.
 
-**Where does it lie on tokens?** About in the middle. With neighbours the context has 1,568 tokens on average: 346
+**Where does it lie on tokens?** About in the middle. With neighbors the context has 1,568 tokens on average: 346
 more than the sentence filter, but 329 fewer than the whole chunks, so about a sixth saved, and only 2 evidence
 sentences lost instead of 5. For comparison the smaller budget: with 1,100 tokens 895 remain on average, but the
 evidence is then missing for 14 questions instead of 8.
 
 **What you take away:** For the search, a sentence is a small unit; for the meaning it is often too small. A sentence
-just below the threshold gets lost although its neighbour clearly fits. The window of three sentences catches that
+just below the threshold gets lost although its neighbor clearly fits. The window of three sentences catches that
 cheaply. But keep two things in mind: these are only three questions, and "evidence in context" does not yet say that
 the answer gets better. Only the optional part with language model and judge measures that.

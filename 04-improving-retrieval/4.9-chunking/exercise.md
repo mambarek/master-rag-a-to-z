@@ -27,7 +27,7 @@ of LangChain knows no sentences: paragraphs, lines, words.
 
 ## Task 3: The percentile in semantic chunking
 
-Semantic chunking cuts where the distance between two neighbouring sentences is larger than the percentile.
+Semantic chunking cuts where the distance between two neighboring sentences is larger than the percentile.
 
 1. Measure percentiles 80, 90 and 95.
 2. Compare the number of chunks, the average tokens, MRR and the budget of 2,100. What do you gain with fewer cuts,

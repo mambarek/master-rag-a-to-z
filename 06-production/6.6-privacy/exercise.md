@@ -12,7 +12,7 @@ Tasks:
 1. Measure the state before your change on the development set:
    `uv run python measure_detection.py rules --data personal_data_dev.jsonl`
    and `uv run python measure_detection.py both --data personal_data_dev.jsonl` (about a minute).
-2. In `PATTERNS` in `personal_data.py`, add a rule `"NAME"` for a capitalised word after "Mr", "Mrs" or "Ms". As in
+2. In `PATTERNS` in `personal_data.py`, add a rule `"NAME"` for a capitalized word after "Mr", "Mrs" or "Ms". As in
    the rule for the employee number, the anchor word does not belong to the finding.
 3. Improve the rule using only the development set, as often as you like: which names does it find, which false
    alarms does it bring?

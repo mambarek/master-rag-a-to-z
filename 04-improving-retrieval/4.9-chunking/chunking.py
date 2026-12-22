@@ -107,13 +107,13 @@ def recursive(text: str, size: int, overlap: float = 0.0,
 
 # ---------- 3. Semantic ----------
 def semantic(text: str, embed, percentile: float = 90, buffer: int = 1) -> list[str]:
-    """Cut where neighbouring sentences are least alike.
+    """Cut where neighboring sentences are least alike.
     embed(list) returns normalized vectors. Every sentence is embedded with buffer
-    neighbours on the left and right, so that short sentences have enough content too."""
+    neighbors on the left and right, so that short sentences have enough content too."""
     s = sentences(text)
     windows = [" ".join(s[max(0, i - buffer):i + buffer + 1]) for i in range(len(s))]
     v = np.asarray(embed(windows))
-    distance = 1 - np.sum(v[:-1] * v[1:], axis=1)  # 1 − cosine similarity of neighbours
+    distance = 1 - np.sum(v[:-1] * v[1:], axis=1)  # 1 − cosine similarity of neighbors
     limit = np.percentile(distance, percentile)  # per text: the largest 10% at 90
     chunks, current = [], [s[0]]
     for i, d in enumerate(distance):

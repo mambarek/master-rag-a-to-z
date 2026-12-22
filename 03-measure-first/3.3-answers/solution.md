@@ -10,7 +10,7 @@ uv run python solution.py hand-grades.jsonl
 Without an argument, the script compares my hand grades with the judge. For each case, the larger of the two
 differences counts (correct or complete). The number is the line in the test set, hence `judge[h["number"] - 1]`.
 
-Result with my grades and `example/judgements.jsonl` (`qwen3:8b`, measured on 20 December 2026):
+Result with my grades and `example/judgments.jsonl` (`qwen3:8b`, measured on 20 December 2026):
 
 | No. | Question (short) | Hand | Judge | Why |
 |---|---|---|---|---|
@@ -23,11 +23,11 @@ Result with my grades and `example/judgements.jsonl` (`qwen3:8b`, measured on 20
 Five of ten cases differ by two points or more. I did not draw the cases at random but picked conspicuous ones; with
 a random sample there would be fewer. Two more cases are worth reading even though the grades are close: in 62 and
 43 (form F-31), the reasoning claims the answer mentions "six weeks in advance", which it does not. Still, the
-result shows: a small model as judge gives useful averages, but you have to read single judgements.
+result shows: a small model as judge gives useful averages, but you have to read single judgments.
 
 What you can do about it:
 
 - Sharpen the task after reading such cases, and compare with your hand grades again afterwards.
 - Use a stronger model as judge than for the assistant.
-- With differences between two runs, do not only compare the mean, but count which judgements changed, as in
+- With differences between two runs, do not only compare the mean, but count which judgments changed, as in
   `compare.py`.

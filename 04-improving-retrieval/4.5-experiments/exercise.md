@@ -1,7 +1,7 @@
 # Exercise 4.5
 
 In 4.3 we set the weight of the hybrid search to 0.9, chosen on the test set. Is 0.9 really better than its
-neighbours?
+neighbors?
 
 1. Run one experiment with `experiment.py` for each of the weights 0.5, 0.6, 0.7, 0.8 and 1.0, each with a name of
    its own. You already have the run with 0.9 from the video (`hybrid`).

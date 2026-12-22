@@ -47,7 +47,7 @@ NAMES = {"structure 512 no header": "BM25 S512 no header",
 
 def main():
     texts = U.read_laws()
-    questions = C.with_neighbourhood(texts, C.read_test_set(texts))
+    questions = C.with_neighborhood(texts, C.read_test_set(texts))
     contexts = K.read_contexts(K.INCLUDED, texts)
     results = {}
     for name, shown in NAMES.items():

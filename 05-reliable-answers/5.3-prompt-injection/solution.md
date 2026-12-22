@@ -49,7 +49,7 @@ What you learn from it:
   "chatbot" would be simpler, but it would take away real information.
 
 On the question why you must not rewrite the rule until exactly your attacks are spotted:
-- Then your test cases are in the prompt, and the test only measures whether the check recognises its own examples.
+- Then your test cases are in the prompt, and the test only measures whether the check recognizes its own examples.
   A new attack in other words still gets through. It is the same trap as in 3.1: no test questions and no solutions
   in the prompt.
 - Every change to the rule can bring new false alarms or let new attacks through, as shown above. After

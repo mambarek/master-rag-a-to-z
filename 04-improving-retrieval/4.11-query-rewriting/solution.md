@@ -55,7 +55,7 @@ in mind: every quarter has only 16 questions.
 show that HyDE helps the keyword search; here we see that it helps a lot where the search is unsure and harms where it
 is sure. And an expensive rewrite need not run for every question: a cheap signal from the search itself, here the
 best BM25 score, already tells well where it pays off. But we chose the threshold on the same 64 questions we measure
-on; the result is therefore rather too favourable. A BM25 score also depends on your documents and on the length of
+on; the result is therefore rather too favorable. A BM25 score also depends on your documents and on the length of
 the question, so the number does not carry over. In a project you choose the threshold on other questions and then
 check it on the test set. If you want to go on: try the same with the dense search, with the highest cosine without a
 rewrite as the signal. Does HyDE help the unsure questions more there, too?

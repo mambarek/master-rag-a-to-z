@@ -1,4 +1,4 @@
-"""Shows single judgements readably: question, answer, reference, grades, reasoning."""
+"""Shows single judgments readably: question, answer, reference, grades, reasoning."""
 import json
 import sys
 import textwrap
@@ -21,7 +21,7 @@ def show(n, e):
 
 def main():
     if len(sys.argv) < 3:
-        sys.exit("Usage: uv run python show.py judgements.jsonl 27 62")
+        sys.exit("Usage: uv run python show.py judgments.jsonl 27 62")
     entries = Path(sys.argv[1]).read_text(encoding="utf-8").splitlines()
     for n in map(int, sys.argv[2:]):  # number = line in the test set
         show(n, json.loads(entries[n - 1]))

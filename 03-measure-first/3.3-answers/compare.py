@@ -1,4 +1,4 @@
-"""Compares two judge runs over the same answers: means, judgements that changed."""
+"""Compares two judge runs over the same answers: means, judgments that changed."""
 import json
 import sys
 from pathlib import Path

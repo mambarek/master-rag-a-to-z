@@ -48,7 +48,7 @@ def structure_tool(size: int):
 
 
 def semantic_tool(percentile: int):
-    """LlamaIndex: cut at the largest distances between neighbouring sentences, without a
+    """LlamaIndex: cut at the largest distances between neighboring sentences, without a
     maximum size."""
     from huggingface_hub.constants import HF_HUB_CACHE
     from llama_index.core import Document

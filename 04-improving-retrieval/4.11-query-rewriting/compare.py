@@ -81,7 +81,7 @@ def scale(values):
 
 
 def weighted(dense, words, weight=0.8) -> list[int]:
-    """Hybrid as in 4.3: 80 per cent meaning, 20 per cent keyword."""
+    """Hybrid as in 4.3: 80 percent meaning, 20 percent keyword."""
     return rank(weight * scale(dense) + (1 - weight) * scale(words))
 
 
@@ -104,7 +104,7 @@ class Search:
 
     def __init__(self, rewrites=None, collection=COLLECTION, embed=None, client=None):
         self.texts = read_laws()
-        self.questions = C10.with_neighbourhood(self.texts, C10.read_test_set(self.texts))
+        self.questions = C10.with_neighborhood(self.texts, C10.read_test_set(self.texts))
         self.variant, self.merge = C10.build("structure 512", self.texts, {})
         units = [u.text for u in self.variant.units]
         self.bm25 = B.BM25(units)

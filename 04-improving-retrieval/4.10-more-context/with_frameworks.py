@@ -3,7 +3,7 @@
 - ParentDocumentRetriever (LangChain, package langchain-classic): search small, deliver
   big.
 - SentenceWindowNodeParser with MetadataReplacementPostProcessor (LlamaIndex): search a
-  sentence, deliver its neighbours.
+  sentence, deliver its neighbors.
 - DocumentContextExtractor (LlamaIndex): context sentences from the language model.
 
 Measured as in compare.py, every tool next to the matching row by hand. Every one has a

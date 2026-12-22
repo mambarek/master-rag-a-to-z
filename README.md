@@ -73,7 +73,7 @@ Every folder belongs to a lesson and contains the code from the video, an exerci
    uv run 01-setup/check.py
    ```
    On the first start the embedding model [`BAAI/bge-m3`](https://huggingface.co/BAAI/bge-m3) downloads (MIT
-   licence, a little over 2 GB). If everything works, you see an answer from the language model and
+   license, a little over 2 GB). If everything works, you see an answer from the language model and
    "Embedding model: 1024 numbers".
 
 ## Qdrant (from lesson 4.1)
@@ -163,12 +163,12 @@ writes a file of its own with your model (`LLM_*`), such as `rewrites_qwen3-8b.j
 `REWRITES=rewrites_qwen3-8b.jsonl uv run python compare.py hyde`.
 
 Lesson 4.12 creates the collection `after_retrieval` in Qdrant. The answers are ready in `answers.jsonl` (generated
-automatically with qwen3:8b, not checked by hand), the judgements in `judgements.jsonl` (judge: a larger local
+automatically with qwen3:8b, not checked by hand), the judgments in `judgments.jsonl` (judge: a larger local
 model). `uv run python after_retrieval.py generate` writes a file of its own with your model, such as
 `answers_qwen3-8b.jsonl`; after an interruption it goes on with the missing ones. `uv run python judge.py judge`
-judges the answers with the model from `JUDGE_MODEL` (see `.env.example`) and writes `judgements_<judge>.jsonl`;
+judges the answers with the model from `JUDGE_MODEL` (see `.env.example`) and writes `judgments_<judge>.jsonl`;
 beforehand it checks whether the judge reads the longest message whole. To measure, write `ANSWERS=…` and
-`JUDGEMENTS=…` in front of `uv run python compare.py`; only `compare.py costs` works without judgements.
+`JUDGMENTS=…` in front of `uv run python compare.py`; only `compare.py costs` works without judgments.
 
 From lesson 6.1 on, the assistant runs as a web API. It needs two keys of your own in `.env`, `API_KEY_EVERYONE` and
 `API_KEY_HR`; how to create them is in `.env.example`.
@@ -252,7 +252,7 @@ notebooks are in the folder of their lesson; files like `handbook/` are right ne
 | 2.6 Loading other sources | `02-rag-by-hand/2.6-other-sources` | `sources.py`: clean and measure a PDF (`pdf`, `measure`, with the test set from 3.1); Word, HTML, database and table as sections with metadata (`files`); a small website with robots.txt, crawler and API (`web`); everything together without duplicates (`all`); optional `with_docling.py` (about 1.1 GB of packages) |
 | 3.1 Building a test set | `03-measure-first/3.1-test-set` | test questions by hand and from the model (`suggest.py`), check script `check_test_set.py` |
 | 3.2 Measuring retrieval | `03-measure-first/3.2-retrieval` | `measure.py`: hit rate, MRR and nDCG; test set with everyday questions |
-| 3.3 Grading answers with an LLM judge | `03-measure-first/3.3-answers` | model as judge, judgement checked with Pydantic, checking the judge itself |
+| 3.3 Grading answers with an LLM judge | `03-measure-first/3.3-answers` | model as judge, judgment checked with Pydantic, checking the judge itself |
 | 3.4 Eval terms and tools | `03-measure-first/3.4-eval-terms` | optional with their own environment: `with_ragas.py` (four ragas metrics, `statements` shows the steps in between), `with_deepeval.py` (answers as pytest tests, five metrics); `side_by_side.py` compares judge, ragas and deepeval (results in `example/`, runs without the packages) |
 | 4.1 A vector database with Qdrant | `04-improving-retrieval/4.1-qdrant` | store points, search just as well, search with filters |
 | 4.2 Structure-aware chunking with provenance | `04-improving-retrieval/4.2-structure-chunking` | cut at headings, measure honestly against fixed length, answer with the source |
@@ -294,4 +294,4 @@ More lessons follow as the course grows.
 
 - Answers from language models vary. Your output can differ from the video.
 - Code and texts were created with AI assistance and reviewed by the course author.
-- Licence: [MIT](LICENSE). The handbook of the company Northwind is entirely fictional.
+- License: [MIT](LICENSE). The handbook of the company Northwind is entirely fictional.

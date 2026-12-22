@@ -66,7 +66,7 @@ In `build_server`, after `request_leave`, the question and the tool:
         question = confirmation(name_of(person, portal), start, end, "Withdraw")
         return Elicit(question, Confirmation)
 
-    @mcp.tool(description="Withdraws a leave request of the signed-in person, recognised by "
+    @mcp.tool(description="Withdraws a leave request of the signed-in person, recognized by "
                           "its first day. The person is asked beforehand.")
     def withdraw_request(
         start: date,

@@ -4,7 +4,7 @@
 - EmbeddingsFilter with ContextualCompressionRetriever over QdrantVectorStore (LangChain):
   keep or drop whole chunks.
 - LLMChainExtractor (LangChain): one call per chunk, the model writes the extract.
-- SentenceEmbeddingOptimizer (LlamaIndex): sentences by similarity, with neighbours.
+- SentenceEmbeddingOptimizer (LlamaIndex): sentences by similarity, with neighbors.
 
 Every building block has a trap; the output names it. The LangChain blocks depend on the
 package langchain-community, which is no longer maintained: importing it gives a warning.

@@ -10,7 +10,7 @@ Preparation:
 3. Run once in the folder of this lesson: `uv run python check.py` and `uv run python index.py`.
 
 Tasks:
-1. Build a tool `withdraw_request(start: date)` in `tools.py` with `@tool`. A request can be recognised by its first
+1. Build a tool `withdraw_request(start: date)` in `tools.py` with `@tool`. A request can be recognized by its first
    day, because two requests of the same person never overlap. It needs:
    - a description for the model in `description`,
    - the argument `runtime: ToolRuntime[Context]`, so that the tool knows the signed-in person,

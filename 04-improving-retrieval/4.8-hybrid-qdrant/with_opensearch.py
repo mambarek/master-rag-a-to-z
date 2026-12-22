@@ -1,7 +1,7 @@
 """Word forms in OpenSearch: the English stemmer, with our list of irregular forms in front.
 
 Optional. First, in the lesson folder: docker compose up -d
-Usage: uv run python with_opensearch.py show      (create the index, analyse five words)
+Usage: uv run python with_opensearch.py show      (create the index, analyze five words)
        uv run python with_opensearch.py measure   (BM25 without and with the list)
 """
 import json
@@ -70,7 +70,7 @@ def create(client, texts, index=INDEX):
                 headers={"Content-Type": "application/x-ndjson"}).raise_for_status()
 
 
-def analyse(client, word, analyzer, index=INDEX):
+def analyze(client, word, analyzer, index=INDEX):
     """What an analyzer makes of a word: the tokens that go into the index."""
     answer = client.post(f"/{index}/_analyze", json={"analyzer": analyzer, "text": word})
     return [t["token"] for t in answer.json()["tokens"]]
@@ -102,8 +102,8 @@ def main():
     create(client, [embedding_text(c) for c in chunks])
     print(f"Index {INDEX}: {len(chunks)} chunks, list of {len(IRREGULAR)} irregular forms")
     for word in EXAMPLES:
-        english = " ".join(analyse(client, word, "english"))
-        listed = " ".join(analyse(client, word, "with_list"))
+        english = " ".join(analyze(client, word, "english"))
+        listed = " ".join(analyze(client, word, "with_list"))
         print(f"{word:<12} -> {english:<10} with the list: {listed}")
 
 

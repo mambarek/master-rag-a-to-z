@@ -9,7 +9,7 @@ Preparation:
 2. Run once in the folder of this lesson: `uv run python check.py` and `uv run python index.py`.
 
 Tasks:
-1. Build a tool `withdraw_request(start)` in `tools.py`. A request can be recognised by its first day, because two
+1. Build a tool `withdraw_request(start)` in `tools.py`. A request can be recognized by its first day, because two
    requests of the same person never overlap. It needs:
    - a Pydantic model for the argument `start`,
    - an entry in `TOOLS` with a description for the model,

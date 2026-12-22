@@ -8,7 +8,7 @@ Collection and tools come from lesson 4.9 (laws, tokens of bge-m3, sentence spli
 
 Usage:
   uv run python units.py show parent   # a child and its parent
-  uv run python units.py show window   # a sentence with its neighbours
+  uv run python units.py show window   # a sentence with its neighbors
   uv run python units.py qdrant        # parent-child with groups in Qdrant
 """
 import re
@@ -147,7 +147,7 @@ def parent_child(texts: dict, max_tokens=512, children="recursive", child_header
 
 
 def sentence_window(texts: dict, w=2, header=True, name="window ±2 +header") -> Variant:
-    """Search a sentence, deliver its neighbours. Parts: all sentences of the file
+    """Search a sentence, deliver its neighbors. Parts: all sentences of the file
     (headings too). Searched are only the sentences of the body, with the header line in
     front if wanted; each brings w sentences before and after (fewer at the edge of the
     file)."""

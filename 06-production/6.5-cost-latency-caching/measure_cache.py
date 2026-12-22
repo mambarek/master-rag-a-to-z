@@ -5,7 +5,7 @@ uv run python measure_cache.py same        PromptCache: the test set twice, reph
 uv run python measure_cache.py similar     similarity of the question pairs as text bars
 uv run python measure_cache.py thresholds  hits and false hits per threshold
 uv run python measure_cache.py examples    the lookalikes with the highest similarity
-uv run python measure_cache.py check       check step from the grey zone on, pair by pair
+uv run python measure_cache.py check       check step from the gray zone on, pair by pair
 uv run python measure_cache.py full        all answers in the cache, then search each question
 uv run python measure_cache.py test-set    the test set with a cache that fills up
 uv run python measure_cache.py roles       everyone and hr never hit each other's entries
@@ -229,9 +229,9 @@ def measure_examples(args):
 
 
 def measure_check(args):
-    """Part 5: the check step from the grey zone on, each question against its own answer."""
+    """Part 5: the check step from the gray zone on, each question against its own answer."""
     from assistant import Assistant
-    from cache import GREY_ZONE
+    from cache import GRAY_ZONE
 
     reference = load_reference()
     everything = load_jsonl(QUESTION_PAIRS)
@@ -244,7 +244,7 @@ def measure_check(args):
     for n, (p, r, a) in enumerate(zip(pairs, rephrased, lookalike), 1):
         answer = reference[p["question"]]["text"]
         for kind, s in (("rephrased", r), ("lookalike", a)):
-            if s < GREY_ZONE:
+            if s < GRAY_ZONE:
                 continue
             checked[kind == "lookalike"] += 1
             start = time.perf_counter()
@@ -254,10 +254,10 @@ def measure_check(args):
             if yes and kind == "lookalike":
                 false_hits.append((s, p))
         progress(n, len(pairs))
-    without = count(rephrased, lookalike, GREY_ZONE)[1]
+    without = count(rephrased, lookalike, GRAY_ZONE)[1]
     print(f"{len(pairs)} pairs with a stored answer "
           f"(the cache does not store {len(everything) - len(pairs)} refusals)")
-    print(f"Grey zone from {GREY_ZONE:.2f}: {checked[0]} rephrasings and "
+    print(f"Gray zone from {GRAY_ZONE:.2f}: {checked[0]} rephrasings and "
           f"{checked[1]} lookalikes checked, median {sec(statistics.median(times))}")
     print(f"Hits:       {hits} of {len(pairs)} rephrasings")
     print(f"False hits: {len(false_hits)} of {len(pairs)} lookalikes, without check {without}")
@@ -266,7 +266,7 @@ def measure_check(args):
 
 
 def measure_full(args):
-    """Part 5: all answers in the cache. Now the nearest neighbour in the whole cache counts."""
+    """Part 5: all answers in the cache. Now the nearest neighbor in the whole cache counts."""
     from assistant import Assistant
 
     reference = load_reference()

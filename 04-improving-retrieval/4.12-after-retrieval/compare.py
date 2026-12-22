@@ -1,6 +1,6 @@
 """Lesson 4.12: what the answers show.
 
-Reads only answers.jsonl and judgements.jsonl, without a model and without Qdrant, and
+Reads only answers.jsonl and judgments.jsonl, without a model and without Qdrant, and
 compares as in 4.9: per question 1 or 0, the difference, a range from 10,000 draws, the
 p-value and strictly over all eight key comparisons. Only questions that both sides have
 are compared.
@@ -13,11 +13,11 @@ Usage:
   uv run python compare.py distractors   # similar and dissimilar distractors
   uv run python compare.py order         # real search: best first, best last, edges
   uv run python compare.py budget|sentences|selection
-  uv run python compare.py judgements [part]   # without a part: the eight key comparisons
+  uv run python compare.py judgments [part]   # without a part: the eight key comparisons
   uv run python compare.py costs         # tokens and seconds, the fitted line
   uv run python compare.py cases [line] [word]   # one question, small front and middle
-Measure your own files: write ANSWERS=<file> JUDGEMENTS=<file> in front of the command;
-costs needs no judgements.
+Measure your own files: write ANSWERS=<file> JUDGMENTS=<file> in front of the command;
+costs needs no judgments.
 """
 import dataclasses
 import functools
@@ -35,27 +35,27 @@ from measure import difference_text, step_by_step  # from 4.9
 # compare() from 4.10 under a name of its own: range, word, p-value, better and worse.
 C10 = A.load(A.HERE.parent / "4.10-more-context" / "compare.py", "compare_4_10")
 # Line for the cases: here the middle costs the answer. At the example line 37 of 4.10 to
-# 4.12 the front answer already cites a neighbouring chunk.
+# 4.12 the front answer already cites a neighboring chunk.
 CASE_LINE = 45  # When do I have to tell my employer that I'm pregnant?
 number = A.number
 
 
 class Data:
-    """Answers and judgements; without arguments the files (ANSWERS, JUDGEMENTS or the
+    """Answers and judgments; without arguments the files (ANSWERS, JUDGMENTS or the
     included ones)."""
 
-    def __init__(self, answers=None, judgements=None):
+    def __init__(self, answers=None, judgments=None):
         if answers is None:
             answers = A.read_answers(A.file(), A.test_set())
         self.answers = answers
-        if judgements is not None:
-            self.judgements = judgements  # otherwise on first use, see below
+        if judgments is not None:
+            self.judgments = judgments  # otherwise on first use, see below
 
     @functools.cached_property
-    def judgements(self) -> dict:
-        """The judgements only on first use, then remembered: costs needs no judge and
-        also runs with your own answers that have no judgements yet."""
-        return J.read_judgements(J.file(), self.answers)
+    def judgments(self) -> dict:
+        """The judgments only on first use, then remembered: costs needs no judge and
+        also runs with your own answers that have no judgments yet."""
+        return J.read_judgments(J.file(), self.answers)
 
     def lines(self, condition: str) -> list[int]:
         """The lines in the test set that have an answer (without placeholders)."""
@@ -70,7 +70,7 @@ class Data:
         for no in self.lines(condition):
             e = self.answers[condition, no]
             if metric == "correct":
-                yes = self.judgements[condition, no]["grade"] == "correct"
+                yes = self.judgments[condition, no]["grade"] == "correct"
             elif metric == "cited":
                 yes = A.cited(e["answer"], e["gold_no"])
             else:
@@ -79,7 +79,7 @@ class Data:
         return values
 
     def unreadable(self, conditions) -> int:
-        return sum(self.judgements[c, no]["grade"] == "unreadable"
+        return sum(self.judgments[c, no]["grade"] == "unreadable"
                    for c in conditions for no in self.lines(c))
 
 
@@ -126,8 +126,8 @@ TABLES = {
     "sentences": ["best first", "sentences ≥ 0.50", "sentences ≥ 0.55"],
     "selection": ["best first", "selection"],
 }
-# Judgements per part. Without a K number: shown, but no key message.
-JUDGEMENTS = {
+# Judgments per part. Without a K number: shown, but no key message.
+JUDGMENTS = {
     "place": [_K["K1"], _K["K2"], ("", "small front", "small back", "correct"), _K["K4"]],
     "distractors": [("", "evidence alone small", "small front", "correct"),
                     ("", "evidence alone small", "small middle", "correct"), _K["K3"],
@@ -192,7 +192,7 @@ def row(d: Data, condition: str) -> str:
 def table(d: Data, names: list[str]) -> list[str]:
     lines = [HEAD] + [row(d, c) for c in names]
     if count := d.unreadable(names):
-        lines.append(f"unreadable: {count} judgements, they count as not correct")
+        lines.append(f"unreadable: {count} judgments, they count as not correct")
     return lines
 
 
@@ -205,7 +205,7 @@ def place(gold_no) -> str:
 
 
 def command_observation(d: Data) -> list[str]:
-    """Delivered as in 4.10 (neighbours merged): correct by place of the evidence."""
+    """Delivered as in 4.10 (neighbors merged): correct by place of the evidence."""
     correct = d.values("merged", "correct")
     lines = [f"{'Delivery as in 4.10, evidence chunk':<36}{'correct':>14}"]
     for name in PLACES:
@@ -268,7 +268,7 @@ def command_cases(d: Data, line=CASE_LINE, word: str | None = None) -> list[str]
             continue
         yes = "yes" if A.cited(e["answer"], e["gold_no"]) else "no"
         lines.append(f"{c:<12} evidence chunk [{e['gold_no']}] of {e['chunks']}, cited: "
-                     f"{yes}, grade: {d.judgements[c, line]['grade']}")
+                     f"{yes}, grade: {d.judgments[c, line]['grade']}")
         lines += textwrap.wrap(e["answer"], 86, initial_indent="  ",
                                subsequent_indent="  ", max_lines=2, placeholder=" …")
     middle = d.answers["small middle", line]
@@ -294,10 +294,10 @@ def output(d: Data, arguments: list[str]) -> list[str]:
     command, rest = (arguments[0], arguments[1:]) if arguments else ("", [])
     if command in TABLES and not rest:
         return table(d, TABLES[command])
-    if command == "judgements" and not rest:
+    if command == "judgments" and not rest:
         return key_lines(d)
-    if command == "judgements" and len(rest) == 1 and rest[0] in JUDGEMENTS:
-        return [verdict_line(d, *j) for j in JUDGEMENTS[rest[0]]]
+    if command == "judgments" and len(rest) == 1 and rest[0] in JUDGMENTS:
+        return [verdict_line(d, *j) for j in JUDGMENTS[rest[0]]]
     if command == "costs" and not rest:
         return command_costs(d)
     if command == "observation" and not rest:

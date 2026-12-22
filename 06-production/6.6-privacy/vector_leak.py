@@ -44,7 +44,7 @@ def name_list(questions):
 
 
 def most_similar(vector, names, matrix, n=3):
-    """The n names with the highest cosine similarity (all vectors normalised)."""
+    """The n names with the highest cosine similarity (all vectors normalized)."""
     scores = matrix @ vector
     return [(names[i], float(scores[i])) for i in np.argsort(-scores)[:n]]
 

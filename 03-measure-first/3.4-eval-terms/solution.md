@@ -64,8 +64,8 @@ where an exception holds, with the verdict 0. Then measure again and look at the
 
 What you learn from this:
 
-- A better mean does not mean better single judgements. Only the cases that changed show whether a change helps.
+- A better mean does not mean better single judgments. Only the cases that changed show whether a change helps.
 - Examples teach the judge more than you intend. Ours were meant to settle "That is not in the handbook." and made
   the small judge more lenient in general.
-- As in 3.3: every change to the judge also moves judgements that were right before. Check them against your hand
+- As in 3.3: every change to the judge also moves judgments that were right before. Check them against your hand
   grades, and look at which cases changed, not only how many agree.

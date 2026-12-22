@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
-SOURCE = HERE.parent / "3.3-answers" / "example" / "judgements.jsonl"
+SOURCE = HERE.parent / "3.3-answers" / "example" / "judgments.jsonl"
 
 
 def load(path=SOURCE):

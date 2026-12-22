@@ -23,7 +23,7 @@ Write a short reasoning first, then the grades.
 The grades must fit the reasoning."""
 
 
-class Judgement(BaseModel):
+class Judgment(BaseModel):
     reasoning: str
     correct: int = Field(ge=1, le=5)
     complete: int = Field(ge=1, le=5)
@@ -32,7 +32,7 @@ class Judgement(BaseModel):
 def grade(client, e, attempts=2):
     message = (f"Question: {e['question']}\n\nSources:\n{e['context']}\n\n"
                f"Reference answer: {e['reference_answer']}\n\nAnswer: {e['answer']}")
-    schema = {"name": "judgement", "schema": Judgement.model_json_schema()}
+    schema = {"name": "judgment", "schema": Judgment.model_json_schema()}
     for _ in range(attempts):
         text = client.chat.completions.create(
             model=os.environ["LLM_MODEL"],
@@ -43,10 +43,10 @@ def grade(client, e, attempts=2):
             extra_body=json.loads(os.environ.get("LLM_EXTRA_BODY", "{}")),
         ).choices[0].message.content
         try:
-            return Judgement.model_validate_json(text)
+            return Judgment.model_validate_json(text)
         except ValidationError as error:
-            print("  invalid judgement, once more:", error.errors()[0]["msg"])
-    raise RuntimeError("The judge gives no valid judgement")
+            print("  invalid judgment, once more:", error.errors()[0]["msg"])
+    raise RuntimeError("The judge gives no valid judgment")
 
 
 def keywords(e):
@@ -61,7 +61,7 @@ def main():
     load_dotenv()
     client = OpenAI(base_url=os.environ["LLM_BASE_URL"],
                     api_key=os.environ.get("LLM_API_KEY", "local"))
-    target = HERE / (sys.argv[1] if len(sys.argv) > 1 else "judgements.jsonl")
+    target = HERE / (sys.argv[1] if len(sys.argv) > 1 else "judgments.jsonl")
     lines = (HERE / "answers.jsonl").read_text(encoding="utf-8").splitlines()
     entries = [json.loads(line) for line in lines]
 
@@ -72,8 +72,8 @@ def main():
             scores = (j.correct, j.complete, keywords(e))
             per_kind[e["kind"]].append(scores)
             per_kind["total"].append(scores)
-            judgement = e | j.model_dump() | {"keyword_share": scores[2]}
-            file.write(json.dumps(judgement, ensure_ascii=False) + "\n")
+            judgment = e | j.model_dump() | {"keyword_share": scores[2]}
+            file.write(json.dumps(judgment, ensure_ascii=False) + "\n")
             print(f"[{n}/{len(entries)}] {j.correct} {j.complete}  {e['question'][:60]}")
 
     print(f"\n{'Kind':<13} {'Questions':>9} {'correct':>8} {'complete':>9} {'keywords':>9}")

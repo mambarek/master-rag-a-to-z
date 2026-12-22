@@ -4,7 +4,7 @@ the question.
 
 The thresholds are shares of the questions: below a quarter, half, three quarters of the
 best scores. They are chosen on the same questions we measure on; the result is therefore
-rather too favourable. In a project you choose the threshold on other questions.
+rather too favorable. In a project you choose the threshold on other questions.
 
 Usage (without a language model: the HyDE passages come from rewrites.jsonl):
   uv run python solution.py

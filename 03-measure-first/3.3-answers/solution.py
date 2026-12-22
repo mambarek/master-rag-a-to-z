@@ -13,7 +13,7 @@ def read(path):
 
 def main():
     hand = read(sys.argv[1] if len(sys.argv) > 1 else HERE / "solution-hand-grades.jsonl")
-    judge = read(HERE / "example" / "judgements.jsonl")
+    judge = read(HERE / "example" / "judgments.jsonl")
 
     differences = []
     print(f"{'No.':>4} {'Hand':>7} {'Judge':>8}")

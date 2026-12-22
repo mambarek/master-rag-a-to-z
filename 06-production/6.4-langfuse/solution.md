@@ -19,12 +19,12 @@ class Feedback(BaseModel):
 
 
 @app.post("/feedback")
-def feedback(judgement: Feedback, role: str = Depends(role_from)):
-    """Thumbs up or down: the judgement as a score on the trace in Langfuse."""
+def feedback(judgment: Feedback, role: str = Depends(role_from)):
+    """Thumbs up or down: the judgment as a score on the trace in Langfuse."""
     client = LangfuseTrace.client or Langfuse(base_url=os.environ["LANGFUSE_BASE_URL"])
-    client.create_score(trace_id=judgement.trace_id, name="feedback",
-                        value=1 if judgement.good else 0, data_type="BOOLEAN")
-    return {"trace_id": judgement.trace_id, "good": judgement.good}
+    client.create_score(trace_id=judgment.trace_id, name="feedback",
+                        value=1 if judgment.good else 0, data_type="BOOLEAN")
+    return {"trace_id": judgment.trace_id, "good": judgment.good}
 ```
 
 We do not use `role` any further. But through `Depends(role_from)` only someone with a valid key may send feedback;
@@ -59,7 +59,7 @@ the feedback, the score never arrived. With the server running, it was there a f
 ## 4. Why is the trace ID enough?
 
 The ID is the same everywhere: in the header of the answer, in `traces.jsonl` and in Langfuse. So the server does not
-have to remember anything about the request to assign the judgement later. That is the gain from 6.3: one ID per
+have to remember anything about the request to assign the judgment later. That is the gain from 6.3: one ID per
 request connects everything that comes later for that request, whether a report, feedback or a rating.
 
 There is one limit: the server does not check whether the ID belongs to a real request, or whether the caller asked

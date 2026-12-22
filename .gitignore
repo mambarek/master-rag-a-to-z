@@ -8,7 +8,7 @@ __pycache__/
 suggestions.jsonl
 cases.txt
 /03-measure-first/3.3-answers/answers.jsonl
-/03-measure-first/3.3-answers/judgements*.jsonl
+/03-measure-first/3.3-answers/judgments*.jsonl
 /03-measure-first/3.4-eval-terms/ragas.jsonl
 /03-measure-first/3.4-eval-terms/deepeval.jsonl
 /03-measure-first/3.4-eval-terms/.deepeval/
@@ -19,7 +19,7 @@ chroma_data/
 /04-improving-retrieval/4.10-more-context/contexts_*.jsonl
 /04-improving-retrieval/4.11-query-rewriting/rewrites_*.jsonl
 /04-improving-retrieval/4.12-after-retrieval/answers_*.jsonl
-/04-improving-retrieval/4.12-after-retrieval/judgements_*.jsonl
+/04-improving-retrieval/4.12-after-retrieval/judgments_*.jsonl
 /05-reliable-answers/5.1-citations/answers.jsonl
 /05-reliable-answers/5.3-prompt-injection/quarantine.json
 /05-reliable-answers/5.3-prompt-injection/approval.json

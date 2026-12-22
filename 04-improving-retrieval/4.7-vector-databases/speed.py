@@ -27,7 +27,7 @@ def generate(count, rng, base):
 
 
 def recall(found, true):
-    """Share of the true ten nearest neighbours that the search found as well."""
+    """Share of the true ten nearest neighbors that the search found as well."""
     return np.mean([len(set(f) & set(t)) / K for f, t in zip(found, true)])
 
 

@@ -114,4 +114,4 @@ m3        1.   0.08  Rail and Air (travel.md)
 - The reason why no keyword helps: the section says "Report a loss to IT immediately" and "IT locks the device
   remotely". The question shares no word with it: "phone" against "device", "left" against "loss". The dense search
   finds the section on rank 1, because it compares meanings. That is the strength that our hybrid search keeps
-  with 90 per cent meaning.
+  with 90 percent meaning.

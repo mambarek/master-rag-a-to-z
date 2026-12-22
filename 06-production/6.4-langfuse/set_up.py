@@ -38,7 +38,7 @@ def main():
         "MINIO_ROOT_PASSWORD": minio,
         "REDIS_AUTH": redis,
         "LANGFUSE_AI_GATEWAY_REDIS_AUTH": redis,
-        # created at the first start: organisation, project with keys, one user
+        # created at the first start: organization, project with keys, one user
         "LANGFUSE_INIT_ORG_ID": "course",
         "LANGFUSE_INIT_ORG_NAME": "Course",
         "LANGFUSE_INIT_PROJECT_ID": "master-rag-a-to-z",

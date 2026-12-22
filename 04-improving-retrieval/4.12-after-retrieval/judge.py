@@ -4,15 +4,15 @@ Per answer the judge gets the question, the evidence sentence, excerpts from the
 the answer. The excerpts are the same for all conditions of a question, sorted and without
 the numbers of the assistant: so from condition to condition only the answer changes.
 
-Included: judgements.jsonl, generated automatically with a larger local model and not
+Included: judgments.jsonl, generated automatically with a larger local model and not
 checked by hand. A judge errs too: read the cases (compare.py cases).
 
 Usage:
   JUDGE_MODEL=<model> uv run python judge.py judge   # a file of its own per judge
 JUDGE_BASE_URL, JUDGE_API_KEY and JUDGE_EXTRA_BODY are optional; what is missing comes from
 LLM_*. Before judging, judge checks whether the judge reads the longest message whole.
-Measure your own judgements: JUDGEMENTS=judgements_<judge>.jsonl uv run python compare.py
-judgements
+Measure your own judgments: JUDGMENTS=judgments_<judge>.jsonl uv run python compare.py
+judgments
 """
 import json
 import os
@@ -28,7 +28,7 @@ from pydantic import BaseModel, ValidationError
 import after_retrieval as A  # lies next to it; appends the folders from 4.10 and 4.9
 
 HERE = Path(__file__).resolve().parent
-INCLUDED = HERE / "judgements.jsonl"
+INCLUDED = HERE / "judgments.jsonl"
 MAX_TOKENS = 300
 ANEW = ("Judge: JUDGE_MODEL=<model> uv run python judge.py judge\n"
         "Your own answers with it: write ANSWERS=<file> in front of both commands.")
@@ -57,7 +57,7 @@ INSTRUCTIONS = (
 GRADES = ("correct", "partly", "wrong", "no answer")
 
 
-class Judgement(BaseModel):
+class Judgment(BaseModel):
     """What the judge is to return. First the reasoning, then the grade: so the model first
     writes what it sees and decides afterwards."""
     reasoning: str = ""
@@ -67,7 +67,7 @@ class Judgement(BaseModel):
 # A JSON schema for servers that know it. A server that does not still answers; we check
 # the answer ourselves afterwards.
 FORMAT = {"type": "json_schema",
-          "json_schema": {"name": "judgement", "schema": Judgement.model_json_schema()}}
+          "json_schema": {"name": "judgment", "schema": Judgment.model_json_schema()}}
 
 # Which chunks the judge sees as excerpts: per trial the same for all conditions.
 TEMPLATE = {c: ("large front",) for c in A.EXPERIMENT if "small" not in c} | {
@@ -104,7 +104,7 @@ def grade(client, model: str, extra: dict, text: str, attempts=2) -> tuple[str, 
         m = re.search(r"\{.*\}", without, flags=re.S)
         if m:
             try:
-                j = Judgement.model_validate_json(m.group(0))
+                j = Judgment.model_validate_json(m.group(0))
                 return j.grade, j.reasoning
             except ValidationError:
                 pass
@@ -173,19 +173,19 @@ def judge_model():
 
 # ---------- File ----------
 def file_name(judge: str) -> str:
-    """"default_model" → "judgements_default_model.jsonl": a file of its own per judge."""
-    return "judgements_" + re.sub(r"[^A-Za-z0-9._]+", "-", judge).strip("-") + ".jsonl"
+    """"default_model" → "judgments_default_model.jsonl": a file of its own per judge."""
+    return "judgments_" + re.sub(r"[^A-Za-z0-9._]+", "-", judge).strip("-") + ".jsonl"
 
 
 def file() -> Path:
-    """The included file or the one from the environment variable JUDGEMENTS."""
-    if "JUDGEMENTS" not in os.environ:
+    """The included file or the one from the environment variable JUDGMENTS."""
+    if "JUDGMENTS" not in os.environ:
         if not INCLUDED.exists():
             raise SystemExit(f"{INCLUDED.name} is missing.\n{ANEW}")
         return INCLUDED
-    path = HERE / os.environ["JUDGEMENTS"]  # an absolute path stays as it is
+    path = HERE / os.environ["JUDGMENTS"]  # an absolute path stays as it is
     if not path.exists():
-        raise SystemExit(f"JUDGEMENTS={os.environ['JUDGEMENTS']}: file not found "
+        raise SystemExit(f"JUDGMENTS={os.environ['JUDGMENTS']}: file not found "
                          f"in {HERE.name}.")
     return path
 
@@ -195,10 +195,10 @@ def _read(path: Path) -> list[dict]:
     return [json.loads(x) for x in lines if x.strip()]
 
 
-def read_judgements(path: Path, answers: dict) -> dict[tuple[str, int], dict]:
-    """(condition, line) → judgement, for every answer exactly the judgement on this text
+def read_judgments(path: Path, answers: dict) -> dict[tuple[str, int], dict]:
+    """(condition, line) → judgment, for every answer exactly the judgment on this text
     (the last fitting line). If one is missing, say because the answers were generated
-    anew: stop with file, line and condition, rather than count wrong judgements."""
+    anew: stop with file, line and condition, rather than count wrong judgments."""
     fitting = {}
     for e in _read(path):
         a = answers.get((e.get("condition"), e.get("line")))
@@ -207,23 +207,23 @@ def read_judgements(path: Path, answers: dict) -> dict[tuple[str, int], dict]:
     for (c, no), a in answers.items():
         if "missing" not in a and (c, no) not in fitting:
             raise SystemExit(f"{path.name}, line {no} in the test set, {c}:\nThere is no "
-                             f"judgement on this answer (the answer is new).\n{ANEW}")
+                             f"judgment on this answer (the answer is new).\n{ANEW}")
     judges = sorted({str(e.get("judge")) for e in fitting.values()})
     if len(judges) > 1:
-        raise SystemExit(f"{path.name}: judgements of more than one judge "
+        raise SystemExit(f"{path.name}: judgments of more than one judge "
                          f"({', '.join(judges)}).\n{ANEW}")
     return fitting
 
 
 def judge(answers: dict, questions: list[dict], client, model: str, extra: dict,
           target: Path, output=print) -> int:
-    """All judgements into target, line by line; goes on after an interruption and judges
-    anew if an answer has changed. Placeholders get no judgement."""
+    """All judgments into target, line by line; goes on after an interruption and judges
+    anew if an answer has changed. Placeholders get no judgment."""
     done = set()
     if target.exists():
         for e in _read(target):
             if e["judge"] != model:
-                raise SystemExit(f"{target.name} holds judgements of {e['judge']},\n"
+                raise SystemExit(f"{target.name} holds judgments of {e['judge']},\n"
                                  f"not of {model}. Please take a file of its own.")
             done.add((e["condition"], e["line"], e["answer"]))
     new = 0
@@ -252,8 +252,8 @@ def judge(answers: dict, questions: list[dict], client, model: str, extra: dict,
 def after_judging(new: int, name: str, answers: str | None) -> list[str]:
     """The next command, with the same answer file if it is one of your own."""
     front = f"ANSWERS={answers} " if answers else ""
-    return [f"{new} judgements new in {name}", "Measure:", f"  {front}JUDGEMENTS={name} \\",
-            "    uv run python compare.py judgements"]
+    return [f"{new} judgments new in {name}", "Measure:", f"  {front}JUDGMENTS={name} \\",
+            "    uv run python compare.py judgments"]
 
 
 def main():

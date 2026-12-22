@@ -7,7 +7,7 @@ Two trials with the same 64 questions from the test set of 4.9:
   with at most 128 tokens.
 - Real search: the ranking over structure 512 as it comes; order, budget, sentence filter,
   selection by the model and the delivery of 4.10.
-Every part is a chunk of its own (in 4.10 neighbours were merged).
+Every part is a chunk of its own (in 4.10 neighbors were merged).
 
 Included: answers.jsonl with all answers of qwen3:8b, generated automatically and not
 checked by hand. The answers are not legal advice.
@@ -17,9 +17,9 @@ Usage:
   uv run python after_retrieval.py select [line]  # one question: the sentences it picks
   uv run python after_retrieval.py condense       # evidence kept per budget and threshold
   uv run python after_retrieval.py generate       # all answers, a file of its own per model
-Your own answers need judgements first (judge.py judge), then compare.py measures; write
+Your own answers need judgments first (judge.py judge), then compare.py measures; write
 ANSWERS=answers_<model>.jsonl in front of both commands. Only costs works without
-judgements.
+judgments.
 """
 import ast
 import importlib.util
@@ -450,7 +450,7 @@ class Run:
                 return [a[0]]
             return arrange(*a, condition.split()[-1])
         ranking = self.lists[512][no - 1]
-        if condition == "merged":  # as in 4.10: neighbours of one file as one chunk
+        if condition == "merged":  # as in 4.10: neighbors of one file as one chunk
             return [text for _, text in U.deliver(self.large, ranking, BUDGET)]
         budget = {"budget 1,100": 1100, "budget 600": 600}.get(condition, BUDGET)
         parts = parts_within_budget(self.large, ranking, budget)
@@ -543,12 +543,12 @@ def command_condense(run) -> list[str]:
 
 
 def after_generate(new: int, name: str) -> list[str]:
-    """What comes after generate: without judgements only the costs work, everything else
+    """What comes after generate: without judgments only the costs work, everything else
     needs the judge first."""
     return [f"{new} lines new in {name}",
             "Costs work without a judge:",
             f"  ANSWERS={name} uv run python compare.py costs",
-            "Everything else needs judgements first (judge see .env.example):",
+            "Everything else needs judgments first (judge see .env.example):",
             f"  ANSWERS={name} JUDGE_MODEL=<model> \\",
             "    uv run python judge.py judge"]
 

@@ -2,15 +2,15 @@
 
 Counted on what is delivered (delivery rule from units.py):
 - Hit: a delivered text from the right file holds the whole evidence sentence.
-- Neighbourhood: it holds the evidence sentence with the sentence before and after from
+- Neighborhood: it holds the evidence sentence with the sentence before and after from
   the same provision, in one piece (at the start of a provision only with the sentence
-  after). An approximation: whether the neighbours help to answer, only the answer shows.
+  after). An approximation: whether the neighbors help to answer, only the answer shows.
 
 The search runs in Qdrant, exactly, over all units. Bootstrap, verdicts and the strict
 reckoning come unchanged from 4.9 (measure.py).
 
 Usage:
-  uv run python compare.py neighbourhood             # the neighbourhood on the example
+  uv run python compare.py neighborhood              # the neighborhood on the example
   uv run python compare.py parent-child              # table parent-child
   uv run python compare.py verdicts parent-child     # its verdicts
   uv run python compare.py window | context          # tables sentence window, context
@@ -35,8 +35,8 @@ COLLECTION = "law_units"
 EXAMPLE_LINE = U.EXAMPLE_LINE  # line in the test set, counted from 1
 
 
-# ---------- Neighbourhood ----------
-def neighbourhood(texts: dict, question: dict) -> tuple[str, str, str]:
+# ---------- Neighborhood ----------
+def neighborhood(texts: dict, question: dict) -> tuple[str, str, str]:
     """(sentence before, evidence sentences, sentence after) in the same provision; empty
     where there is none."""
     evidence = flat(question["evidence"])
@@ -50,19 +50,19 @@ def neighbourhood(texts: dict, question: dict) -> tuple[str, str, str]:
     return "", question["evidence"], ""
 
 
-def neighbourhood_target(texts: dict, question: dict) -> str:
-    return flat(" ".join(t for t in neighbourhood(texts, question) if t))
+def neighborhood_target(texts: dict, question: dict) -> str:
+    return flat(" ".join(t for t in neighborhood(texts, question) if t))
 
 
-def with_neighbourhood(texts: dict, questions: list[dict]) -> list[dict]:
-    """Copies of the questions with the field "neighbourhood"."""
-    return [{**q, "neighbourhood": neighbourhood_target(texts, q)} for q in questions]
+def with_neighborhood(texts: dict, questions: list[dict]) -> list[dict]:
+    """Copies of the questions with the field "neighborhood"."""
+    return [{**q, "neighborhood": neighborhood_target(texts, q)} for q in questions]
 
 
 # ---------- Evaluating ----------
 @dataclass
-class ResultNeighbourhood(Result):
-    neighbourhood: dict = field(default_factory=dict)  # budget → per question: in it?
+class ResultNeighborhood(Result):
+    neighborhood: dict = field(default_factory=dict)  # budget → per question: in it?
 
 
 def run_around(positions: set, p: int) -> list[int]:
@@ -76,9 +76,9 @@ def run_around(positions: set, p: int) -> list[int]:
 
 
 def hits_per_step(variant, steps, question, merge=True):
-    """Per step: is the evidence sentence (the neighbourhood) now in a delivered text?
+    """Per step: is the evidence sentence (the neighborhood) now in a delivered text?
     Merged, the text counts to which the new positions belong."""
-    evidence, target = flat(question["evidence"]), flat(question["neighbourhood"])
+    evidence, target = flat(question["evidence"]), flat(question["neighborhood"])
     delivered, hits, covers = set(), [], []
     for source, positions, _ in steps:
         if source != question["source"]:
@@ -95,9 +95,9 @@ def hits_per_step(variant, steps, question, merge=True):
 
 
 def evaluate(variant, rankings_, questions, merge=True, budgets=BUDGETS,
-             seconds=0.0) -> ResultNeighbourhood:
+             seconds=0.0) -> ResultNeighborhood:
     """rankings_: per question all units, the most similar first. Questions with the
-    field "neighbourhood"."""
+    field "neighborhood"."""
     ranks, three = [], []
     budget, around = {b: [] for b in budgets}, {b: [] for b in budgets}
     for q, ranking in zip(questions, rankings_):
@@ -110,15 +110,15 @@ def evaluate(variant, rankings_, questions, merge=True, budgets=BUDGETS,
             around[b].append(any(covers[:n]))
         three.append(sum(cost for _, _, cost in steps[:3]))
     tok = np.mean([U.tokens_of_text(u.text) for u in variant.units])
-    return ResultNeighbourhood(variant.name, len(variant.units), float(tok), ranks,
+    return ResultNeighborhood(variant.name, len(variant.units), float(tok), ranks,
                                budget, {3: float(np.mean(three))}, seconds, around)
 
 
 # ---------- Comparing ----------
-def as_neighbourhood(r: ResultNeighbourhood) -> Result:
-    """A copy whose budget columns count the neighbourhood: so bootstrap and verdict from
+def as_neighborhood(r: ResultNeighborhood) -> Result:
+    """A copy whose budget columns count the neighborhood: so bootstrap and verdict from
     4.9 reckon with "N2100" as with "B2100"."""
-    return Result(r.name, r.chunks, r.mean_tokens, r.ranks, r.neighbourhood, r.tokens_at_k,
+    return Result(r.name, r.chunks, r.mean_tokens, r.ranks, r.neighborhood, r.tokens_at_k,
                   r.seconds)
 
 
@@ -137,7 +137,7 @@ class Comparison:
 def compare(old, new, metric: str) -> Comparison:
     """metric: "MRR", "B2100", "N1100" or "N2100"."""
     if metric.startswith("N"):
-        old, new, metric_b = as_neighbourhood(old), as_neighbourhood(new), "B" + metric[1:]
+        old, new, metric_b = as_neighborhood(old), as_neighborhood(new), "B" + metric[1:]
     else:
         metric_b = metric
     diff = per_question(new, metric_b) - per_question(old, metric_b)
@@ -197,7 +197,7 @@ class Measurement:
 
     def __init__(self, contexts=None, collection=COLLECTION, embed=None, client=None):
         self.texts = U.read_laws()
-        self.questions = with_neighbourhood(self.texts, read_test_set(self.texts))
+        self.questions = with_neighborhood(self.texts, read_test_set(self.texts))
         self._contexts = contexts  # None: the included ones, read on first use
         self.collection = collection
         self.client = client or connect()
@@ -233,7 +233,7 @@ class Measurement:
             self._vectors.update(zip(new, vectors))
         return np.stack([self._vectors[t] for t in texts])
 
-    def measure(self, name: str) -> ResultNeighbourhood:
+    def measure(self, name: str) -> ResultNeighborhood:
         if name not in self.done:
             start = time.time()
             contexts = self.contexts if name in WITH_CONTEXT else {}
@@ -254,11 +254,11 @@ KEY_HEAD = f"{'Comparison (new vs old)':<50}{'Metric':>6}{'Diff':>7}{'p':>8}" \
            f"{'single':>8}{'strict':>7}"
 
 
-def row(r: ResultNeighbourhood) -> str:
+def row(r: ResultNeighborhood) -> str:
     """Units: search units (vectors); avg tok per search unit; Tok@3: the first three
     hits."""
     mean = {m: per_question(r, m).mean() for m in ("MRR", "B2100")}
-    n1, n2 = (np.mean(r.neighbourhood[b]) for b in (1100, 2100))
+    n1, n2 = (np.mean(r.neighborhood[b]) for b in (1100, 2100))
     return f"{r.name:<27}{number(r.chunks):>6}{r.mean_tokens:>8.0f}{mean['MRR']:>6.2f}" \
            f"{mean['B2100']:>7.2f}{n1:>7.2f}{n2:>7.2f}{number(r.tokens_at_k[3]):>7}"
 
@@ -318,7 +318,7 @@ VERDICTS = {
 
 
 def output(m, arguments: list[str]) -> list[str]:
-    """The lines for a command (except neighbourhood)."""
+    """The lines for a command (except neighborhood)."""
     if arguments == ["verdicts"]:
         return key_lines(m)
     if arguments[0] == "verdicts":
@@ -327,10 +327,10 @@ def output(m, arguments: list[str]) -> list[str]:
     return [HEAD] + [row(m.measure(name)) for name in TABLES[arguments[0]]]
 
 
-def command_neighbourhood(texts: dict, questions: list[dict]) -> list[str]:
+def command_neighborhood(texts: dict, questions: list[dict]) -> list[str]:
     q = questions[EXAMPLE_LINE - 1]
-    before, middle, after = neighbourhood(texts, q)
-    places = [neighbourhood(texts, x) for x in questions]
+    before, middle, after = neighborhood(texts, q)
+    places = [neighborhood(texts, x) for x in questions]
     no_before = sum(b == "" for b, _, _ in places)
     no_after = sum(a == "" for _, _, a in places)
     alone = sum(b == a == "" for b, _, a in places)
@@ -339,7 +339,7 @@ def command_neighbourhood(texts: dict, questions: list[dict]) -> list[str]:
             U.shorten(f"Sentence before:  {before}"),
             U.shorten(f"Evidence:         {middle}"),
             U.shorten(f"Sentence after:   {after or '—'}"),
-            "Neighbourhood: evidence sentence and neighbours in one piece, in one text.",
+            "Neighborhood: evidence sentence and neighbors in one piece, in one text.",
             f"Test set: {no_before} of {len(questions)} without a sentence before, "
             f"{no_after} without one after, {alone} alone."]
 
@@ -349,9 +349,9 @@ def main():
     valid = (arguments in ([name] for name in TABLES) or arguments == ["verdicts"]
              or (len(arguments) == 2 and arguments[0] == "verdicts"
                  and arguments[1] in VERDICTS))
-    if arguments == ["neighbourhood"]:
+    if arguments == ["neighborhood"]:
         texts = U.read_laws()
-        print("\n".join(command_neighbourhood(texts, with_neighbourhood(
+        print("\n".join(command_neighborhood(texts, with_neighborhood(
             texts, read_test_set(texts)))))
     elif valid:
         print("\n".join(output(Measurement(), arguments)))

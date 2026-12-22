@@ -25,7 +25,7 @@ from index import embedding_text
 from rerank import MODEL as RERANKER
 
 COLLECTION = "answer_cache"  # a collection of its own in Qdrant, next to handbook
-GREY_ZONE = 0.80  # from this similarity on, the language model checks whether the answer fits
+GRAY_ZONE = 0.80  # from this similarity on, the language model checks whether the answer fits
 EXPIRY = 24 * 3600  # how long an entry stays valid, in seconds: 24 hours
 CHECK_RULE = """A cache has stored an answer to an earlier question.
 Now a new question comes in.
@@ -184,7 +184,7 @@ class AnswerCache:
         best, entry = points[0], points[0].payload
         if normal(entry["question"]) == normal(question):
             return Lookup("same", 1.0, entry)
-        if best.score < GREY_ZONE:
+        if best.score < GRAY_ZONE:
             return Lookup("no candidate", best.score)
         if self.fits(entry["question"], entry["answer"], question):
             return Lookup("checked", best.score, entry)

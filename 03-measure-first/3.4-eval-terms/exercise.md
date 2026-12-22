@@ -30,7 +30,7 @@ The instruction stays as it is; only the examples change.
    takes about six minutes.
 4. Compare case by case with `example/ragas.jsonl`: How many cases are higher, how many lower? The function `changed`
    from `side_by_side.py` helps you. Read two cases that changed yourself
-   (`uv run python ../3.3-answers/show.py ../3.3-answers/example/judgements.jsonl no.`): Which verdict is right?
+   (`uv run python ../3.3-answers/show.py ../3.3-answers/example/judgments.jsonl no.`): Which verdict is right?
 
 Would you keep your examples? What do you base that on?
 

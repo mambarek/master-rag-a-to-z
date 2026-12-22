@@ -10,14 +10,14 @@ In `tools.py`, after `RequestArguments`, the model for the argument:
 ```python
 class WithdrawArguments(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    start: date  # a request can be recognised by its first day, it overlaps with no other
+    start: date  # a request can be recognized by its first day, it overlaps with no other
 ```
 
 In `TOOLS` as the fourth entry:
 
 ```python
     describe("withdraw_request", "Withdraws a leave request of the signed-in person, "
-             "recognised by its first day. The person is asked beforehand.",
+             "recognized by its first day. The person is asked beforehand.",
              WithdrawArguments),
 ```
 
