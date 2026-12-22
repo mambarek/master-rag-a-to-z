@@ -172,7 +172,7 @@ VARIANTS = {
 # Only these three need the context sentences from contexts.jsonl.
 WITH_CONTEXT = {"S512 +ctx", "S512 +hdr +ctx", "S512 +hdr +ctx (search)"}
 
-# The seven key comparisons, fixed in the German original before its code ran; kept.
+# The seven key comparisons, fixed before the first measurement ran and not changed since.
 KEY = [
     ("K1", "recursive 128", "parent-child", "N2100"),
     ("K2", "structure 512", "parent-child", "MRR"),

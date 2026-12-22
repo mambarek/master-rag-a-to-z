@@ -3,9 +3,9 @@
 Layout of every file: # Law (short name), ## Part or heading, ### Regulation n Title (or
 Section n Title), below it the paragraphs.
 Left out: introductory text, schedules, notes on amendments, repealed provisions, and
-text that only changes other laws. Of two long texts we keep the parts that match the
-eight German laws of the original course: the rules on working time and annual leave, and
-the core of unfair dismissal (see KEEP).
+text that only changes other laws. Of two long texts we keep only the parts the course
+needs: the rules on working time and annual leave, and the core of unfair dismissal
+(see KEEP).
 
 Writes to laws_new/ and reports what changed compared with laws/.
 laws/ stays unchanged: the test set fits the texts from 21 December 2026.
