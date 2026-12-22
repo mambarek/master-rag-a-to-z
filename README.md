@@ -243,7 +243,7 @@ notebooks are in the folder of their lesson; files like `handbook/` are right ne
 |---|---|---|
 | 1.2 Setup | `01-setup` | `check.py`: checks the language model and the embedding model |
 | 1.3 What RAG is and what it's for | `01-setup` | `terms.py`: tokens, context window, temperature, knowledge cutoff and hallucination on your own model (the first start downloads the tokenizer of qwen3, about 11 MB) |
-| 1.4 Architecture and building blocks | `01-setup` | `building_blocks.py`: `pipelines` builds the index once and then answers questions, with the time per stage; `models` shows what a different embedding model does (the first time `--download`, about 570 MB) |
+| 1.4 Architecture and building blocks | `01-setup` | `building_blocks.py`: `pipelines` builds the index once and then answers questions, with the time per stage; `models` shows what a different embedding model does (the first time `--download`, about 620 MB) |
 | 2.1 Why models make up facts | `02-rag-by-hand/2.1-why-rag` | `context.py`: the same question without and with knowledge |
 | 2.2 Embeddings and similarity search | `02-rag-by-hand/2.2-embeddings` | measure similarity, search the handbook |
 | 2.3 Loading and splitting documents | `02-rag-by-hand/2.3-documents` | split by headings and by sentences, with overlap |

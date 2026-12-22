@@ -6,7 +6,7 @@
 """The building blocks of a RAG system: indexing once, a query per question (lesson 1.4).
 
 Usage: uv run 01-setup/building_blocks.py pipelines  (also with your own "questions")
-       uv run 01-setup/building_blocks.py models     (first time: --download, about 570 MB)
+       uv run 01-setup/building_blocks.py models     (first time: --download, about 620 MB)
 """
 import json
 import os
@@ -22,7 +22,7 @@ FOLDER = Path(__file__).parent.parent / "handbook"
 EXCLUDED = {"purchasing.md"}  # contains a smuggled-in instruction, topic of lesson 5.3
 MODEL = "BAAI/bge-m3"
 SMALL_MULTI = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
-SMALL_EN = "sentence-transformers/all-MiniLM-L6-v2"
+SMALL_EN = "intfloat/e5-small-v2"
 QUESTIONS = ["How many days of annual leave do I get?", "How do I get a new laptop?"]
 RULES = """You answer questions about the handbook of Northwind Ltd.
 Use only the sources. After every statement give the source number, for example [1].
@@ -203,7 +203,7 @@ def models(load=load_model, folder=FOLDER, download=False, in_cache=in_cache):
     """What happens when chunks and question come from different embedding models."""
     missing = [short(n) for n in (SMALL_MULTI, SMALL_EN) if not in_cache(n)]
     if missing and not download:
-        sys.exit("For this the script downloads two small models, together about 570 MB "
+        sys.exit("For this the script downloads two small models, together about 620 MB "
                  f"(missing: {', '.join(missing)}).\n"
                  "Start it with: uv run 01-setup/building_blocks.py models --download")
     chunks = load_chunks(folder)
