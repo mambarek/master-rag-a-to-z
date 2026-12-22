@@ -11,7 +11,7 @@ from rerank import CANDIDATES
 from tracing import Trace
 
 # In prompts every character counts, every line break too: while this lesson was built, a
-# different line break alone already flipped a judgement of the model. A \ at the end of a
+# different line break alone already flipped a judgment of the model. A \ at the end of a
 # line continues the line in the code, without a line break in the text.
 STRICT = """You check search hits in the handbook of Northwind Ltd before someone \
 answers a question with them.

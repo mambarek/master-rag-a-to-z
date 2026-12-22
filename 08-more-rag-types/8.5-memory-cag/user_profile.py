@@ -24,14 +24,14 @@ from load import sentences
 
 PROFILES = Path(__file__).parent / "profiles"  # one file per user
 EXPIRY = 365  # days; older entries are deleted when loading
-# A request that only a command fulfils. At a word start: "unforgettable" is none.
+# A request that only a command fulfills. At a word start: "unforgettable" is none.
 DELETE = re.compile(r"\b(forget|forgot|delete|erase|remove)", re.IGNORECASE)
 
 
 @dataclass
 class Field:
     description: str  # this is how it is in the prompt
-    words: dict  # value -> word starts by which the code recognises it in the evidence
+    words: dict  # value -> word starts by which the code recognizes it in the evidence
     sentence: str  # this is how it goes in front of the question
 
 
@@ -69,7 +69,7 @@ def file_for(user):
     return PROFILES / f"profile-{user}.json"
 
 
-def recognised(field, value, evidence):
+def recognized(field, value, evidence):
     """Is the value in the evidence? At a word start: "Leeds-based" counts."""
     words = FIELDS[field].words.get(value, ())
     return any(re.search(rf"\b{w}", evidence, re.IGNORECASE) for w in words)
@@ -85,7 +85,7 @@ def verified(findings, message):
     good = []
     for f in findings:
         evidence = plain(f.evidence)
-        if (evidence and evidence in whole_sentences and recognised(f.field, f.value, f.evidence)
+        if (evidence and evidence in whole_sentences and recognized(f.field, f.value, f.evidence)
                 and len(values[f.field]) == 1):
             good.append(f)
     return good
@@ -133,7 +133,7 @@ def save(user, profile):
 
 
 def wants_deletion(message):
-    """A request to delete in the chat: the code recognises it by words and shows the command."""
+    """A request to delete in the chat: the code recognizes it by words and shows the command."""
     return bool(DELETE.search(message))
 
 

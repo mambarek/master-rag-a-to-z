@@ -131,7 +131,7 @@ def old_cases():
     return cases
 
 
-def catalogue():
+def catalog():
     return {c["id"]: c for c in read_courses()}
 
 
@@ -311,7 +311,7 @@ def hr_in(spans):
 
 def calls(spans):
     """The model calls of a case: one per span from MODEL_CALLS, the cache only if it had
-    the grey zone checked (6.5), detect once per text (message and question)."""
+    the gray zone checked (6.5), detect once per text (message and question)."""
     count, per_detect = 0, 1
     for s in spans:
         if s["name"] in MODEL_CALLS:
@@ -525,7 +525,7 @@ def run(variant):
     per_role = pipeline.pairs(with_cache, CACHE_MEASUREMENT)
     if with_cache:  # both roles share the collection: start empty
         per_role["everyone"][0].cache.clear()
-    courses, before = catalogue(), state()
+    courses, before = catalog(), state()
     MEASUREMENTS.mkdir(exist_ok=True)
     n = 1
     while (MEASUREMENTS / f"{variant}-{n}.jsonl").exists():  # the next free number
@@ -567,7 +567,7 @@ def repeat(variant):
     per_role = pipeline.pairs(False)
     tracing.TRACES = MEASUREMENTS / f"{variant}-repeat-traces.jsonl"
     tracing.TRACES.unlink(missing_ok=True)
-    courses = catalogue()
+    courses = catalog()
     different = [i for i in ids
                  if measure_case(variant, per_role[cases[i]["role"]], cases[i],
                                  courses)["text"] != first[i]]
@@ -745,7 +745,7 @@ def points(e):
 
 
 def cache_report():
-    """all_cache against all, per group: hits, rejected in the grey zone, changed texts, of
+    """all_cache against all, per group: hits, rejected in the gray zone, changed texts, of
     them better and worse in the main check. Plus K3 from the core comparisons."""
     without = {e["id"]: e for e in read_jsonl(latest("all"))}
     with_ = [e for e in read_jsonl(latest("all_cache")) if e["id"] in without]

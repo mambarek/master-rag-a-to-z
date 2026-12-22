@@ -112,7 +112,7 @@ def old_cases():
     return cases
 
 
-def catalogue():
+def catalog():
     return {c["id"]: c for c in read_courses()}
 
 
@@ -433,7 +433,7 @@ def run(variant, count, old=False):
     if variant == "sentences":
         assistant = per_role["everyone"][0]
         create_sentences(assistant.search.client, assistant.search.model)
-    courses = catalogue()
+    courses = catalog()
     name = f"old-{variant}" if old else variant
     state = {"test_set": checksum(), "shared": fingerprint(SHARED),
              "code": fingerprint(CODE[variant]),

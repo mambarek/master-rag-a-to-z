@@ -1,5 +1,5 @@
 -- Lesson 8.2: two tables of Northwind Ltd, course 40 with an injected sentence.
--- courses: the training catalogue for the first half of 2027, for all employees.
+-- courses: the training catalog for the first half of 2027, for all employees.
 -- leave_accounts: leave balances, as of 1 December 2026, for HR only.
 
 CREATE TABLE courses (

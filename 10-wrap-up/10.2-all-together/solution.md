@@ -161,7 +161,7 @@ annual leave, the Working Time Regulations 1998. It fits the leave in our handbo
   regulation 14(3)(b), for example, (A × B) − C is missing. What is not in the index, the assistant cannot answer,
   so the reference answer to question 13 names A, B and C, but not the formula. With your own data, check what
   your conversion leaves out.
-- Licence: published under the Open Government Licence v3.0. You may copy, change and pass it on if you name the
+- License: published under the Open Government Licence v3.0. You may copy, change and pass it on if you name the
   source ("Contains public sector information licensed under the Open Government Licence v3.0"). As `SOURCE.txt`
   says, changes that are not yet in force may be missing; for binding information the official version applies.
 - Who may see what: everyone everything. One role is enough.

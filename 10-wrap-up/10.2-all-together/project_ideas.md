@@ -38,7 +38,7 @@ them and pass them on only with permission.
 
 ## 3. The documentation of an open-source tool
 - **Data:** the documentation of a tool you use yourself, usually in the tool's repository.
-- **Conditions:** usually an open licence, for example CC BY 4.0 for the text. It is in the file `LICENSE` or at the
+- **Conditions:** usually an open license, for example CC BY 4.0 for the text. It is in the file `LICENSE` or at the
   foot of the documentation; text and code sometimes have different ones.
 - **Setup:** structure chunking by headings, hybrid search for function names, the version as a field in the index
   and a filter on it, like the permissions in 5.2.
@@ -63,7 +63,7 @@ them and pass them on only with permission.
 ## 6. Open statistics
 - **Data:** open public data from the United Kingdom, collected at https://www.data.gov.uk/ (tables from
   government departments, local councils and other public bodies).
-- **Conditions:** the licence is given per dataset, often the Open Government Licence v3.0, which asks you to name
+- **Conditions:** the license is given per dataset, often the Open Government Licence v3.0, which asks you to name
   the source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
 - **Setup:** tables in SQLite, queries with SQL, read only, as in 8.2.
 - **Test set:** questions with a number as the expected value, computed with your own query.
@@ -72,7 +72,7 @@ them and pass them on only with permission.
 - **Data:** debates and bills of the UK Parliament, https://hansard.parliament.uk/ and the interfaces at
   https://developer.parliament.uk/
 - **Conditions:** much of it is under the Open Parliament Licence: reuse is allowed with an attribution statement
-  and, where possible, a link to the licence. Personal data, the Royal Arms and the Crowned Portcullis and the rights
+  and, where possible, a link to the license. Personal data, the Royal Arms and the Crowned Portcullis and the rights
   of third parties are excluded. The terms:
   https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/
 - **Setup:** an index with fields for the session, the kind and the date, and a filter on them.
@@ -81,7 +81,7 @@ them and pass them on only with permission.
 ## 8. The Python documentation
 - **Data:** the documentation of Python for download: https://docs.python.org/3/download.html
 - **Conditions:** the text under the Python Software Foundation License Version 2, the code examples in addition
-  under the Zero-Clause BSD licence, a free licence without conditions; both are on
+  under the Zero-Clause BSD license, a free license without conditions; both are on
   https://docs.python.org/3/license.html
 - **Setup:** structure chunking by headings, hybrid search for names such as `str.removeprefix`.
 - **Test set:** 50 questions, many with exact identifiers.
@@ -89,7 +89,7 @@ them and pass them on only with permission.
 ## 9. Food
 - **Data:** an open database of ingredients and nutritional values: https://world.openfoodfacts.org/data
 - **Conditions:** the database under the Open Database License (ODbL): name the source, share changes to the
-  database under the same licence. The product images are under CC BY-SA.
+  database under the same license. The product images are under CC BY-SA.
 - **Setup:** tables with SQL for nutritional values, text for lists of ingredients, a router as in 8.2.
 - **Test set:** filter questions such as "Which cereals have less than 10 g of sugar?", with the expected value from
   your query.
@@ -98,7 +98,7 @@ them and pass them on only with permission.
 - **Data:** facts with their relations from https://www.wikidata.org/, plus the articles from
   https://en.wikipedia.org/
 - **Conditions:** the facts in the public domain (CC0), the articles under CC BY-SA 4.0: name the source, pass them
-  on under the same licence.
+  on under the same license.
 - **Setup:** graph plus text. In 8.3 the graph was not worth it for our handbook; here you have data with many
   relations to measure it anew. A second project.
 - **Test set:** questions over two steps, such as "In which country is the birthplace of …?".

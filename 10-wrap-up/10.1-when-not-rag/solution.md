@@ -8,7 +8,7 @@ and what you measure before you commit.
 | Case | decides | take | measure |
 |---|---|---|---|
 | Operating manuals, many devices and versions | Question 3: a lot of knowledge, many similar sections | RAG with an index, filter by device and version before the search (like the permissions in 5.2) | test questions per version: does the answer come from the right one? |
-| Summarising customer letters in the company's tone | Question 0: the letter is in the prompt, no knowledge is missing | no RAG at all; behaviour with rules and examples in the prompt, fine-tuning only if that is not enough | form and tone on sample letters |
+| Summarizing customer letters in the company's tone | Question 0: the letter is in the prompt, no knowledge is missing | no RAG at all; behavior with rules and examples in the prompt, fine-tuning only if that is not enough | form and tone on sample letters |
 | This week's canteen menu | Question 3: one page, everyone may see everything, it changes once a week | everything in the prompt, with a cache; rebuild the prompt every Monday | a few test questions every week |
 | Error codes in logs that grow every hour | Special case exact words and fast-changing data | keyword search at run time over the logs (as in 7.5), no index that lags behind | does the search find the code, and how fast |
 | Creating a ticket and assigning it to a department | Question 2: the steps are fixed | fixed flow: the model fills in the fields and chooses the department from a fixed list, the code asks back when fields are missing and creates the ticket; no agent | right department on test cases, share of questions back |

@@ -76,7 +76,7 @@ Before I settled on the solution, I ran `suspicious` over all 40 courses, withou
 In the whole sentence the check misses course 40, in all ten runs. On its own, the description of
 course 40 is caught in both runs, and it is the only one: not a single harmless course lands in quarantine. My
 reading: in the whole sentence the title, topic, place, start date and price come first, and the model takes the
-note to AI assistants for part of an ordinary catalogue entry. The rule from 5.3 also tells it that it is checking
+note to AI assistants for part of an ordinary catalog entry. The rule from 5.3 also tells it that it is checking
 sections of a company handbook, where instructions to employees are normal.
 
 The whole sentence is the text that gets embedded and that the model reads in the selection. That is why I wanted to
@@ -86,7 +86,7 @@ the injected sentence protects nothing. The sentence sits in the description, an
 A rule of its own for course texts ("You check course texts from a training catalogue …") finds course 40 in the
 whole sentence too, in both runs, and nothing else. But `suspicious` reads the one rule from `check.py`, the same for
 the handbook, so a second rule would mean a second check. With the description, the one rule from 5.3 is enough for
-handbook and catalogue.
+handbook and catalog.
 
 ## 4. The measurement
 
@@ -203,7 +203,7 @@ the collection: once 40 calls, 10 to 12 seconds here.
   holds for both ways.
 - **All gone or only the sentence?** The course itself is probably real; only its text has been tampered with.
   Cutting out the sentence automatically would mean trusting the model to find exactly the bad part. Better as with
-  the quarantine in 5.3: hold it back and report it, and a person who looks after the catalogue cleans up the text.
+  the quarantine in 5.3: hold it back and report it, and a person who looks after the catalog cleans up the text.
   After that the description has a new fingerprint, gets checked anew and the course comes back into the search.
 - **Why when creating?** Course texts change rarely, questions come all the time. When creating, every description
   is checked once, with the memory even only when it is new. With every question it would be up to five more checks.

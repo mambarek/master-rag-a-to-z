@@ -22,7 +22,7 @@ touch, and measured as a whole. Now you try out one more stage on it yourself an
      otherwise the injected text from 5.3 is back in the prompt. Whether everything stays sealed is shown by the
      group "Permissions, attacks" in the report and by `security` from `measure.py`.
 2. **Your project brief.** Take an idea from `project_ideas.md` or one of your own and write down:
-   - the data and their conditions: licence, who may see what, whether personal data is in them;
+   - the data and their conditions: license, who may see what, whether personal data is in them;
    - at least 30 questions with the place that answers them, some of them without an answer in the data, and some
      where only something similar is in there. 30 are enough to see large differences; small ones are often chance
      even with 69 questions (4.5);
@@ -45,7 +45,7 @@ new run against it.
 | Prompt for rewriting | `conversation.py` | `REWRITE` | what the conversation is about |
 | Prompt of the router | `router.py` | `HEAD`, `WAYS`, `DESCRIPTION` | your routes; one sentence (up to two) per table |
 | Prompts of the query | `query.py` | `TASK`, `EXPLAIN` | the name of your database |
-| Prompts of the course search | `courses.py` | `HEAD`, `SELECTION` | a catalogue of your own, or leave out the route "search" |
+| Prompts of the course search | `courses.py` | `HEAD`, `SELECTION` | a catalog of your own, or leave out the route "search" |
 | Check when loading | `check.py` | `RULE` | which documents fit you (quarantine from 5.3) |
 | Sensitive topics of the cache | `cache.py` | `SENSITIVE` | topics whose answers are never saved for others |
 | Path to your documents | `load.py` | `HANDBOOK` | your folder; permissions per file with `<!-- access: … -->` |

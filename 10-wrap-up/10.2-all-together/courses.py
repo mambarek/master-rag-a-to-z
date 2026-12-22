@@ -1,4 +1,4 @@
-"""New in 8.2: self-query for the course catalogue. The model fills in a form, the code builds
+"""New in 8.2: self-query for the course catalog. The model fills in a form, the code builds
 a filter for Qdrant from it. The model picks from the hits, the code writes the answer.
 
 uv run python courses.py --create                            create the collection courses
@@ -49,7 +49,7 @@ class Wish(BaseModel):
 
 
 def period():
-    """First and last month of the catalogue, read from the table."""
+    """First and last month of the catalog, read from the table."""
     con = connect()
     try:
         query = "SELECT MIN(start_date), MAX(start_date) FROM courses"
@@ -64,13 +64,13 @@ def period():
 def form_prompt():
     start, end = period()
     year = "" if start.year == end.year else f" {start.year}"
-    catalogue = (f"The catalogue covers {MONTHS[start.month - 1]}{year} "
-                 f"to {MONTHS[end.month - 1]} {end.year}.")
-    return f"{HEAD} {catalogue}\n{FIELDS}"
+    catalog = (f"The catalogue covers {MONTHS[start.month - 1]}{year} "
+               f"to {MONTHS[end.month - 1]} {end.year}.")
+    return f"{HEAD} {catalog}\n{FIELDS}"
 
 
 def as_date(text, period):
-    """A valid date in the years of the catalogue, otherwise None."""
+    """A valid date in the years of the catalog, otherwise None."""
     try:
         d = date.fromisoformat(text or "")
     except ValueError:
@@ -82,7 +82,7 @@ def conditions(wish, period):
     """Cleans up the form: what cannot be a condition counts as none."""
     start, end = as_date(wish.start_from, period), as_date(wish.start_until, period)
     if start and end and start <= period[0] and end >= period[1]:
-        start = end = None  # the whole catalogue: no condition
+        start = end = None  # the whole catalog: no condition
     price = wish.max_price if wish.max_price and wish.max_price > 0 else None
     return {"location": wish.location, "max_price": price, "start_from": start,
             "start_until": end}
@@ -161,7 +161,7 @@ def answer(courses):
 
 
 def source(course):
-    return f"Course catalogue no. {course['id']}: {course['title']}"
+    return f"Course catalog no. {course['id']}: {course['title']}"
 
 
 def conditions_text(c):
@@ -203,7 +203,7 @@ def find_courses(assistant, question, trace, with_filter=True):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="self-query for the course catalogue")
+    parser = argparse.ArgumentParser(description="self-query for the course catalog")
     parser.add_argument("question", nargs="?")
     parser.add_argument("--create", action="store_true",
                         help="create the collection courses anew")
