@@ -76,3 +76,6 @@ chroma_data/
 /08-more-rag-types/8.5-memory-cag/memory.json
 /08-more-rag-types/8.5-memory-cag/measurements/
 /08-more-rag-types/8.5-memory-cag/profiles/
+/09-frameworks/9.1-llamaindex-langchain/quarantine.json
+/09-frameworks/9.1-llamaindex-langchain/memory.json
+/09-frameworks/9.1-llamaindex-langchain/measurements/

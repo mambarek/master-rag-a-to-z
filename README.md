@@ -212,6 +212,13 @@ compute the same start again; it reports this as `cached_tokens`. Some cloud pro
 length of the prompt, and then it says 0 there. The profiles from `user_profile.py` are in the folder `profiles/` of
 the lesson and do not go into the repository.
 
+Lesson 9.1 needs the extra `frameworks`: LlamaIndex and LangChain with fixed versions, 43 packages. Get them with
+`uv sync --extra frameworks`; if you also do 4.7, 6.4 and 8.4, name them all: `uv sync --extra vector-databases
+--extra langfuse --extra multimodal --extra frameworks`. In the folder of the lesson, `uv run python
+with_llamaindex.py index` creates a collection of its own, `handbook_llamaindex`, in Qdrant; `uv run python
+with_llamaindex.py clean-up` deletes it again. `five_lines.py` writes the path of your files into every prompt; your
+numbers can therefore differ a little from the video.
+
 Lesson 10.1 needs nothing new. `uv run python reading.py --cost` works out the costs without a model. The
 measurement sets the window for each request itself (up to 32,768 tokens); the 4,096 from your setup stay as they
 are. It needs Ollama and takes us almost six minutes; with 16 GB of memory use `--up-to 14000`. The laws from 4.9
@@ -267,6 +274,7 @@ notebooks are in the folder of their lesson; files like `handbook/` are right ne
 | 7.4 Agentic RAG: check the hits, otherwise search again | `07-agents/7.4-crag` | Corrective RAG in the search tool: the model checks the first three hits, otherwise the first ten, otherwise it searches with a rephrased question, otherwise fallback; first by hand, then as a graph with LangGraph; measured without and with CRAG |
 | 7.5 Router and multi-hop (optional) | `07-agents/7.5-router` | the router decides: no search, one search or a search in several steps, at most three; search without an index "just in time" |
 | 8.5 Memory and CAG (optional) | `08-more-rag-types/8.5-memory-cag` | Cache-Augmented Generation: the whole handbook in the prompt, the server computes the same start only once; a memory across conversations as a profile with fixed fields, evidence, and deletion by command; the LangGraph store as the ready-made tool |
+| 9.1 The same pipeline with LlamaIndex and LangChain | `09-frameworks/9.1-llamaindex-langchain` | RAG in five lines with the defaults of a framework; our pipeline from the building blocks of LlamaIndex and LangChain, set up like ours; a recorder shows what really goes to the model; everything measured against our assistant |
 | 10.1 When not to use RAG, when not to use an agent | `10-wrap-up/10.1-when-not-rag` | what grows when everything goes into the prompt: loading, reading, writing and memory measured per window, plus the cost per question as the documents grow; a decision guide between RAG, the whole prompt, fine-tuning, a fixed flow and an agent |
 
 More lessons follow as the course grows.
