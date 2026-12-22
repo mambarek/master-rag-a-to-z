@@ -69,6 +69,9 @@ chroma_data/
 /07-agents/7.4-crag/quarantine.json
 /07-agents/7.4-crag/memory.json
 /07-agents/7.4-crag/measurements/
+/07-agents/7.5-router/quarantine.json
+/07-agents/7.5-router/memory.json
+/07-agents/7.5-router/measurements/
 /08-more-rag-types/8.5-memory-cag/quarantine.json
 /08-more-rag-types/8.5-memory-cag/memory.json
 /08-more-rag-types/8.5-memory-cag/measurements/
