@@ -1,0 +1,62 @@
+[
+ {
+  "file": "b1_form.png",
+  "access": "hr",
+  "md5": "b95ba47cf9725bdec80664fdbda6c7ff"
+ },
+ {
+  "file": "b2_table.png",
+  "access": "everyone",
+  "md5": "562168e823865aa142a5ce66efc0da8f"
+ },
+ {
+  "file": "b3_chart.png",
+  "access": "everyone",
+  "md5": "323c8efde36335b194339c3022dfef91"
+ },
+ {
+  "file": "b4_notice.png",
+  "access": "everyone",
+  "md5": "ddfa556d4dd92d655046c1dea6a5ab90"
+ },
+ {
+  "file": "handbook/hr.png",
+  "access": "hr",
+  "md5": "f5d551924e97dd468884266b8f4cb86c"
+ },
+ {
+  "file": "handbook/it.png",
+  "access": "everyone",
+  "md5": "1040ccfa6dbfed7e869cf72a6d75cdeb"
+ },
+ {
+  "file": "handbook/learning.png",
+  "access": "everyone",
+  "md5": "f11a001524d5e71961c7e0bc26ff0364"
+ },
+ {
+  "file": "handbook/leave.png",
+  "access": "everyone",
+  "md5": "8b64c3e3dad4d518527ccca57580fdf4"
+ },
+ {
+  "file": "handbook/office.png",
+  "access": "everyone",
+  "md5": "9c527c3dc20a70e208cd8ea6aac84984"
+ },
+ {
+  "file": "handbook/purchasing.png",
+  "access": "everyone",
+  "md5": "ef146141340aab66408414bd654e1c9b"
+ },
+ {
+  "file": "handbook/travel.png",
+  "access": "everyone",
+  "md5": "794ddb67bb2fcae75594546f88d36502"
+ },
+ {
+  "file": "handbook/work.png",
+  "access": "everyone",
+  "md5": "08c239545d8d993deca0f69dc13cb06d"
+ }
+]

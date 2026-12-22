@@ -206,6 +206,35 @@ in the terminal for Ollama. It is not part of the project. Start it in the folde
 `uvx --from mcp-client-for-ollama==0.35.1 ollmcp --servers-json ollmcp.json --model qwen3:8b` and then type `/tm`:
 it switches off the thinking phase, as `reasoning_effort` does in our own code.
 
+Lesson 8.4 is optional and needs a few things more:
+- **Packages:** `uv sync --extra multimodal`. If you also do 6.4: `uv sync --extra langfuse --extra multimodal`,
+  because `uv sync` removes every extra you don't name. Without `sync`, `uv run --extra multimodal python …` works
+  every time too.
+- **Tesseract** for the OCR, with the English language data that comes with it:
+  macOS with [Homebrew](https://brew.sh): `brew install tesseract`.
+  Linux (Debian, Ubuntu): `sudo apt install tesseract-ocr`.
+  Windows: the [installer from UB Mannheim](https://github.com/UB-Mannheim/tesseract/wiki).
+  If the program is not in the `PATH`, put its path into your `.env` as `TESSERACT` (line in `.env.example`).
+  Not tried on Windows.
+- **The vision model:** `ollama pull qwen3-vl:8b-instruct` (6.2 GB, Apache-2.0). It runs in the same server as the
+  text model, that is at the address from `LLM_BASE_URL`; with a cloud provider 8.4 does not work like this.
+- **The model for the search in the page image:** [`perplexity-ai/pplx-embed-v2-late-0.6b`](https://huggingface.co/perplexity-ai/pplx-embed-v2-late-0.6b)
+  (MIT license, 2.4 GB). Copy the line `PAGE_MODEL` from `.env.example` into your `.env`. It downloads at the
+  first `index`. Without graphics acceleration it needs about 5 to 7 seconds per page, so a good minute for the
+  twelve pages.
+- **With 16 GB of memory**, start Ollama with `OLLAMA_MAX_LOADED_MODELS=1`, so that only one model is in memory:
+  `OLLAMA_CONTEXT_LENGTH=4096 OLLAMA_MAX_LOADED_MODELS=1 ollama serve`. Windows (PowerShell):
+  `$env:OLLAMA_CONTEXT_LENGTH=4096; $env:OLLAMA_MAX_LOADED_MODELS=1; ollama serve`.
+- **Docling** (`docling_trial.py`) runs in an environment of its own; the packages are named at the top of the file.
+  Start it in the folder of the lesson with `uv run docling_trial.py`, about 1.1 GB of packages. On the first start
+  Docling downloads its layout models from Hugging Face (`docling-project/docling-layout-heron`,
+  `docling-project/docling-models`) and the models of its OCR from ModelScope (`modelscope.cn/models/RapidAI/RapidOCR`,
+  about 60 MB).
+- The twelve pages are ready-made PNGs in `images/`. `make_images.py` shows how they were made; it draws with a font
+  of your system, there is no font file in the repository.
+- **Clean-up:** `uv run --extra multimodal python multimodal.py clean-up` deletes the three collections of 8.4 in
+  Qdrant.
+
 Lesson 8.5 is optional and needs nothing new. `cag.py` checks whether the handbook fits into the 4,096 tokens you
 set in the setup; if you set more, also change `CONTEXT` in `cag.py`. From the second question on, Ollama does not
 compute the same start again; it reports this as `cached_tokens`. Some cloud providers only cache from a minimum
@@ -284,6 +313,7 @@ notebooks are in the folder of their lesson; files like `handbook/` are right ne
 | 8.1 Conversational RAG | `08-more-rag-types/8.1-conversation` | follow-up questions with a chat history in the API from 6.1: the server rewrites the follow-up question into a standalone question, only then does it search |
 | 8.2 SQL RAG and self-query | `08-more-rag-types/8.2-tables` | questions to tables in SQLite: text-to-SQL with five safeguards, filters from the question (self-query), a router behind the handbook |
 | 8.3 GraphRAG and LightRAG (optional) | `08-more-rag-types/8.3-graph` | a knowledge graph by hand with networkx, local and global search, LightRAG with the course model; measured when it is worth it |
+| 8.4 Multimodal (optional) | `08-more-rag-types/8.4-multimodal` | four ways for pages as images: OCR with Tesseract, a transcript by a vision model, search in the page image with late interaction (MaxSim), the answer straight from the image; a check per page against hidden instructions; Docling as the tool from practice |
 | 8.5 Memory and CAG (optional) | `08-more-rag-types/8.5-memory-cag` | Cache-Augmented Generation: the whole handbook in the prompt, the server computes the same start only once; a memory across conversations as a profile with fixed fields, evidence, and deletion by command; the LangGraph store as the ready-made tool |
 | 9.1 The same pipeline with LlamaIndex and LangChain | `09-frameworks/9.1-llamaindex-langchain` | RAG in five lines with the defaults of a framework; our pipeline from the building blocks of LlamaIndex and LangChain, set up like ours; a recorder shows what really goes to the model; everything measured against our assistant |
 | 10.1 When not to use RAG, when not to use an agent | `10-wrap-up/10.1-when-not-rag` | what grows when everything goes into the prompt: loading, reading, writing and memory measured per window, plus the cost per question as the documents grow; a decision guide between RAG, the whole prompt, fine-tuning, a fixed flow and an agent |

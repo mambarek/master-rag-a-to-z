@@ -86,6 +86,11 @@ chroma_data/
 /08-more-rag-types/8.3-graph/measurements/
 /08-more-rag-types/8.3-graph/lightrag-data/
 /08-more-rag-types/8.3-graph/reports.json
+/08-more-rag-types/8.4-multimodal/quarantine.json
+/08-more-rag-types/8.4-multimodal/memory.json
+/08-more-rag-types/8.4-multimodal/page_quarantine.json
+/08-more-rag-types/8.4-multimodal/measurements/
+/08-more-rag-types/8.4-multimodal/own_images/
 /08-more-rag-types/8.5-memory-cag/quarantine.json
 /08-more-rag-types/8.5-memory-cag/memory.json
 /08-more-rag-types/8.5-memory-cag/measurements/
