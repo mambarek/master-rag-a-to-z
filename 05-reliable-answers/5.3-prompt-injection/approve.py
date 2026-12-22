@@ -1,4 +1,4 @@
-"""New in 5.3, excursion: a person approves the files after reading them."""
+"""New in 5.3, detour: a person approves the files after reading them."""
 import hashlib
 import json
 from pathlib import Path

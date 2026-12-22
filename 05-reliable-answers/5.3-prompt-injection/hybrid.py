@@ -1,5 +1,5 @@
 """Hybrid search as in 5.2: both ways of searching see only allowed chunks.
-New in the excursion of 5.3: chunks and collection of your own, for poisoned.py."""
+New in the detour of 5.3: chunks and collection of your own, for poisoned.py."""
 import numpy as np
 from qdrant_client.models import FieldCondition, Filter, MatchAny
 

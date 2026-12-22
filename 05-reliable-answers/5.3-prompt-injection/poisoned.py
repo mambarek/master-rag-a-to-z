@@ -1,4 +1,4 @@
-"""New in 5.3, excursion: poisoned documents. False facts instead of instructions to the AI."""
+"""New in 5.3, detour: poisoned documents. False facts instead of instructions to the AI."""
 import json
 import re
 import textwrap
