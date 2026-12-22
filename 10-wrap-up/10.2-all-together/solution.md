@@ -4,7 +4,7 @@ One possible solution, measured on 22 December 2026 with our setup: Ollama, `qwe
 `{"reasoning_effort":"none"}`, a context of 4,096 tokens. Your numbers will differ if your model or your computer is
 different; only compare runs from the same environment.
 
-## 1. Search small, deliver large
+## 1. Search small, deliver big
 
 ### The code
 The variant is called `all_large`. It searches exactly like `all`, with CRAG. Only afterwards does it swap the chunks
@@ -18,7 +18,7 @@ VARIANTS = ("section6", "all", "all_no_crag", "all_cache", "all_large")
 
 
 class Large:
-    """Solution 10.2: search small, deliver large (4.10). Searches like all, with CRAG; the
+    """Solution 10.2: search small, deliver big (4.10). Searches like all, with CRAG; the
     model then gets all chunks of the files found, in their order in the handbook. They come
     from the role's search: permissions and quarantine still apply."""
 

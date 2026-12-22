@@ -5,7 +5,7 @@ touch, and measured as a whole. Now you try out one more stage on it yourself an
 
 ## Tasks
 
-1. **Search small, deliver large.** The idea from 4.10: the search looks for the small chunks, but the model gets
+1. **Search small, deliver big.** The idea from 4.10: the search looks for the small chunks, but the model gets
    the larger part around them, for the handbook the whole file. In 9.1 the five lines worked with whole files as
    chunks; but more was different there than the size of the chunks, so 9.1 does not show what whole files bring.
    Build it as a variant of its own in
