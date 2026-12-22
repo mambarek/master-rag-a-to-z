@@ -46,7 +46,8 @@ def main():
     for question in duplicates:
         print(f"Duplicate: {question}")
 
-    print(f"\n{len(entries)} questions, {errors + len(duplicates)} problems")
+    found = errors + len(duplicates)
+    print(f"\n{len(entries)} questions, {found} problem{'' if found == 1 else 's'}")
     for kind, count in sorted(Counter(e["kind"] for e in entries).items()):
         print(f"  {kind:<13} {count}")
     found = {s for e in entries for s in e["sources"]}
