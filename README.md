@@ -212,6 +212,11 @@ compute the same start again; it reports this as `cached_tokens`. Some cloud pro
 length of the prompt, and then it says 0 there. The profiles from `user_profile.py` are in the folder `profiles/` of
 the lesson and do not go into the repository.
 
+Lesson 10.1 needs nothing new. `uv run python reading.py --cost` works out the costs without a model. The
+measurement sets the window for each request itself (up to 32,768 tokens); the 4,096 from your setup stay as they
+are. It needs Ollama and takes us almost six minutes; with 16 GB of memory use `--up-to 14000`. The laws from 4.9
+serve as filler text; `purchasing.md` with the injected text from 5.3 does not go to the model.
+
 ## Notebooks
 
 Open the folder `master-rag-a-to-z` in VS Code and choose the environment `.venv` as the notebook kernel. The
@@ -261,6 +266,7 @@ notebooks are in the folder of their lesson; files like `handbook/` are right ne
 | 7.3 The assistant as an MCP server | `07-agents/7.3-mcp-server` | the same three tools as an MCP server over stdio: the server asks the person itself (elicitation), the agent from 7.2 gets its tools from the server, a second program uses the same server, a file lock against double requests |
 | 7.4 Agentic RAG: check the hits, otherwise search again | `07-agents/7.4-crag` | Corrective RAG in the search tool: the model checks the first three hits, otherwise the first ten, otherwise it searches with a rephrased question, otherwise fallback; first by hand, then as a graph with LangGraph; measured without and with CRAG |
 | 8.5 Memory and CAG (optional) | `08-more-rag-types/8.5-memory-cag` | Cache-Augmented Generation: the whole handbook in the prompt, the server computes the same start only once; a memory across conversations as a profile with fixed fields, evidence, and deletion by command; the LangGraph store as the ready-made tool |
+| 10.1 When not to use RAG, when not to use an agent | `10-wrap-up/10.1-when-not-rag` | what grows when everything goes into the prompt: loading, reading, writing and memory measured per window, plus the cost per question as the documents grow; a decision guide between RAG, the whole prompt, fine-tuning, a fixed flow and an agent |
 
 More lessons follow as the course grows.
 
