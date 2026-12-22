@@ -88,3 +88,9 @@ chroma_data/
 /09-frameworks/9.1-llamaindex-langchain/quarantine.json
 /09-frameworks/9.1-llamaindex-langchain/memory.json
 /09-frameworks/9.1-llamaindex-langchain/measurements/
+/10-wrap-up/10.2-all-together/quarantine.json
+/10-wrap-up/10.2-all-together/memory.json
+/10-wrap-up/10.2-all-together/traces.jsonl
+/10-wrap-up/10.2-all-together/traces.jsonl.new
+/10-wrap-up/10.2-all-together/northwind.db
+/10-wrap-up/10.2-all-together/measurements/
