@@ -254,11 +254,11 @@ them with `uv sync --extra haystack-dspy`; if you do everything, name all five: 
 own: Haystack sends usage data, DSPy loads a price list on the first call. The scripts of the lesson switch both off
 themselves before the import (the two variables are in `.env.example`). In the folder of the lesson, `uv run python
 with_haystack.py index` creates a collection of its own, `handbook_haystack`, in Qdrant; `uv run python
-with_haystack.py clean-up` deletes it again. `optimize.py` runs for up to half an hour, for us 17 minutes;
-`optimized.json` and `proposals.json` from the run in the video are already in the folder, a new run overwrites them.
-`where_to.py` shows what happens without the two variables; it only starts when `HTTPS_PROXY` and `HTTP_PROXY` point
-to the network guard (`uv run python net_guard.py --log measurements/net.log` in a second terminal), which refuses
-every connection.
+with_haystack.py clean-up` deletes it again. `optimize.py` runs for up to half an hour, for us 14 minutes (17 with
+loading); `optimized.json` and `proposals.json` from the run in the video are already in the folder, a new run
+overwrites them. `where_to.py` shows what happens without the two variables; it only starts when `HTTPS_PROXY` and
+`HTTP_PROXY` point to the network guard (`uv run python net_guard.py --log measurements/net.log` in a second
+terminal), which refuses every connection.
 
 Lesson 10.1 needs nothing new. `uv run python reading.py --cost` works out the costs without a model. The
 measurement sets the window for each request itself (up to 32,768 tokens); the 4,096 from your setup stay as they
