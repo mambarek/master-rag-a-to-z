@@ -57,11 +57,11 @@ False alarms          4           4
 
 On its own, the rule finds nine names in the test set, without a false alarm: Yilmaz, Berger, Fox, Mercer, Engel,
 Black, White, Kruger and Vogt. The model finds eight of them anyway; only "Engel", after "Mr", is new. Two names are
-still missing: "Emre", with no anchor word in "My son Emre", and one that the line `missed:` no longer shows. Also left
-are "diabetes" and "inject insulin". In both runs one question counts as not checked (`failures: 1`): the model's
-answer could not be used, so `detect()` finds nothing in it, not even with the rules, and all its items count as
-missed. "Hotel Mercer" and "Engel Brasserie" in the test set are not masked, because no anchor word comes before
-them.
+still missing: "Emre", with no anchor word in "My son Emre", and "Nils Bush", which the line `missed:` no longer
+shows. Also left are "diabetes" and "inject insulin". All three come from the same question, number 31: in both runs
+it counts as not checked (`failures: 1`). The model's answer could not be used, so `detect()` finds nothing in it, not
+even with the rules, and all its items count as missed. "Hotel Mercer" and "Engel Brasserie" in the test set are not
+masked, because no anchor word comes before them.
 
 ## 5. Question to think about
 
