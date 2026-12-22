@@ -78,7 +78,7 @@ def main():
     if not lost:
         print("GREEN: nothing is worse than in the reference")
         return
-    print(f"RED: {len(lost)} checks worse than in the reference")
+    print(f"RED: {len(lost)} check{'' if len(lost) == 1 else 's'} worse than in the reference")
     for question, name in lost:
         field = "text" if name == "answer" else "found"
         print(f"{name}: {question}")
