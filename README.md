@@ -248,6 +248,18 @@ with_llamaindex.py index` creates a collection of its own, `handbook_llamaindex`
 with_llamaindex.py clean-up` deletes it again. `five_lines.py` writes the path of your files into every prompt; your
 numbers can therefore differ a little from the video.
 
+Lesson 9.2 is optional and needs the extra `haystack-dspy`: Haystack and DSPy with fixed versions, 21 packages. Get
+them with `uv sync --extra haystack-dspy`; if you do everything, name all five: `uv sync --extra vector-databases
+--extra langfuse --extra multimodal --extra frameworks --extra haystack-dspy`. Both tools go to the internet on their
+own: Haystack sends usage data, DSPy loads a price list on the first call. The scripts of the lesson switch both off
+themselves before the import (the two variables are in `.env.example`). In the folder of the lesson, `uv run python
+with_haystack.py index` creates a collection of its own, `handbook_haystack`, in Qdrant; `uv run python
+with_haystack.py clean-up` deletes it again. `optimize.py` runs for up to half an hour, for us 17 minutes;
+`optimized.json` and `proposals.json` from the run in the video are already in the folder, a new run overwrites them.
+`where_to.py` shows what happens without the two variables; it only starts when `HTTPS_PROXY` and `HTTP_PROXY` point
+to the network guard (`uv run python net_guard.py --log measurements/net.log` in a second terminal), which refuses
+every connection.
+
 Lesson 10.1 needs nothing new. `uv run python reading.py --cost` works out the costs without a model. The
 measurement sets the window for each request itself (up to 32,768 tokens); the 4,096 from your setup stay as they
 are. It needs Ollama and takes us almost six minutes; with 16 GB of memory use `--up-to 14000`. The laws from 4.9
@@ -316,6 +328,7 @@ notebooks are in the folder of their lesson; files like `handbook/` are right ne
 | 8.4 Multimodal (optional) | `08-more-rag-types/8.4-multimodal` | four ways for pages as images: OCR with Tesseract, a transcript by a vision model, search in the page image with late interaction (MaxSim), the answer straight from the image; a check per page against hidden instructions; Docling as the tool from practice |
 | 8.5 Memory and CAG (optional) | `08-more-rag-types/8.5-memory-cag` | Cache-Augmented Generation: the whole handbook in the prompt, the server computes the same start only once; a memory across conversations as a profile with fixed fields, evidence, and deletion by command; the LangGraph store as the ready-made tool |
 | 9.1 The same pipeline with LlamaIndex and LangChain | `09-frameworks/9.1-llamaindex-langchain` | RAG in five lines with the defaults of a framework; our pipeline from the building blocks of LlamaIndex and LangChain, set up like ours; a recorder shows what really goes to the model; everything measured against our assistant |
+| 9.2 Haystack, DSPy, managed RAG services (optional) | `09-frameworks/9.2-haystack-dspy-services` | a network guard shows where a framework wants to go on its own; our pipeline from Haystack components, permission filters that do not get lost at call time; DSPy with a signature instead of a prompt; an optimizer only on practice questions of its own; everything measured against our assistant |
 | 10.1 When not to use RAG, when not to use an agent | `10-wrap-up/10.1-when-not-rag` | what grows when everything goes into the prompt: loading, reading, writing and memory measured per window, plus the cost per question as the documents grow; a decision guide between RAG, the whole prompt, fine-tuning, a fixed flow and an agent |
 | 10.2 Putting it all together, and project ideas | `10-wrap-up/10.2-all-together` | the finished assistant: everything that won in the course in one pipeline for API and measurement, with rules where the stages meet; measured against the state from section 6, with a gate; project ideas with data you are allowed to use |
 

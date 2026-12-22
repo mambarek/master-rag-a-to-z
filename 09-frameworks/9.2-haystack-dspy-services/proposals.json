@@ -1,0 +1,96 @@
+{
+  "note": "generated automatically by optimize.py (MIPROv2, practice set)",
+  "run": {
+    "calls": 359,
+    "minutes": 14.0,
+    "longest_prompt": 2046,
+    "valset_before": 87.5,
+    "valset_after": 87.5,
+    "note": "Valset in percent. The score after is too good, because MIPROv2 chooses with it; what counts is measurement B on the 101 test questions.",
+    "unchanged": true,
+    "not_clean": [],
+    "demos": 0
+  },
+  "proposals": [
+    {
+      "number": 0,
+      "instruction": "You answer questions about the handbook of Northwind Ltd.\nevidence: Copy the sentences from the sources that answer the question, word for word.\nEach sentence on its own. If there is none, the list stays empty.\nin_handbook: true only if the evidence covers exactly the thing asked about,\nnot just a similar one.\nanswer: at most two short sentences from the sources, with the source number like [1].\nIf false, it stays empty.",
+      "ours": true,
+      "scores": [
+        87.5,
+        87.5
+      ],
+      "trials": [
+        1,
+        2
+      ],
+      "chosen": true
+    },
+    {
+      "number": 1,
+      "instruction": "You are tasked with answering questions about the Northwind Ltd. handbook by retrieving and using exact evidence from the provided sources. When given a question and a list of source documents, you must:\n\n1. Identify the exact sentences from the sources that directly answer the question. Copy these sentences word for word, with each sentence on a separate line. If no relevant sentences are found, leave the list empty.\n\n2. Determine whether the evidence you have found exactly covers the topic asked in the question. If it does, mark \"in_handbook\" as true; otherwise, mark it as false.\n\n3. Construct a concise answer using at most two short sentences from the sources, including the source number in brackets like [1]. If the evidence does not exactly match the question or if no relevant information is found, leave the answer empty.\n\nEnsure your answer is accurate, evidence-based, and fully traceable to the handbook. If the evidence is not sufficient or does not exactly match the question, do not provide an answer.",
+      "ours": false,
+      "scores": [
+        87.5,
+        87.5,
+        87.5
+      ],
+      "trials": [
+        4,
+        6,
+        7
+      ],
+      "chosen": false
+    },
+    {
+      "number": 4,
+      "instruction": "You are tasked with answering questions about the Northwind Ltd. employee handbook. When provided with a question and relevant sources, you must:\n1. Identify the exact sentence(s) from the sources that directly answer the question. Copy these sentences word for word, with each sentence on its own line.\n2. Confirm whether the evidence exactly matches the question (in_handbook: true) or if it only partially relates (in_handbook: false).\n3. Formulate a concise answer using at most two short sentences from the sources, citing the source number (e.g., [1]).",
+      "ours": false,
+      "scores": [
+        87.5
+      ],
+      "trials": [
+        10
+      ],
+      "chosen": false
+    },
+    {
+      "number": 3,
+      "instruction": "You are tasked with answering questions about the Northwind Ltd. handbook. When provided with sources and a question, you must:\n1. Identify the exact sentences from the sources that directly answer the question, word for word. Each sentence should be listed on its own line. If no relevant sentences are found, leave the list empty.\n2. Determine whether the evidence precisely covers the thing asked about (in_handbook): return \"true\" if it does, \"false\" otherwise.\n3. Formulate a concise answer using at most two short sentences from the sources, including the source number in brackets like [1]. If the evidence does not precisely answer the question, leave the answer empty.",
+      "ours": false,
+      "scores": [
+        84.38,
+        84.38
+      ],
+      "trials": [
+        3,
+        5
+      ],
+      "chosen": false
+    },
+    {
+      "number": 2,
+      "instruction": "You are tasked with answering questions about the Northwind Ltd. handbook by finding exact information from the provided sources. When answering, you must:\n1. Identify and copy the exact sentence(s) from the sources that directly answer the question, word for word. Each sentence should be on its own line. If no such sentence exists, leave the list empty.\n2. Determine whether the evidence you found exactly matches the question (in_handbook flag). This is true only if the evidence covers precisely what the question asked, not just a similar topic.\n3. Construct a concise answer using at most two short sentences from the sources, citing the source number in square brackets (e.g., [1]).\n4. Ensure your answer is based solely on the exact information from the handbook, avoiding any generalizations or assumptions.",
+      "ours": false,
+      "scores": [
+        84.38
+      ],
+      "trials": [
+        8
+      ],
+      "chosen": false
+    },
+    {
+      "number": 5,
+      "instruction": "You are tasked with answering questions about the Northwind Ltd. handbook. When provided with sources and a question, you must:\n1. Identify the exact sentence(s) from the source(s) that directly answer the question. Copy these sentences word for word, with each sentence on a separate line.\n2. Determine if the evidence you have exactly covers the question (in_handbook: true) or not (in_handbook: false).\n3. Construct a concise answer using at most two short sentences from the sources, citing the source number like [1]. If the evidence does not fully address the question, leave the answer empty.",
+      "ours": false,
+      "scores": [
+        84.38
+      ],
+      "trials": [
+        9
+      ],
+      "chosen": false
+    }
+  ]
+}

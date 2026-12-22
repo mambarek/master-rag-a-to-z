@@ -98,6 +98,10 @@ chroma_data/
 /09-frameworks/9.1-llamaindex-langchain/quarantine.json
 /09-frameworks/9.1-llamaindex-langchain/memory.json
 /09-frameworks/9.1-llamaindex-langchain/measurements/
+/09-frameworks/9.2-haystack-dspy-services/quarantine.json
+/09-frameworks/9.2-haystack-dspy-services/memory.json
+/09-frameworks/9.2-haystack-dspy-services/measurements/
+/09-frameworks/9.2-haystack-dspy-services/home/
 /10-wrap-up/10.2-all-together/quarantine.json
 /10-wrap-up/10.2-all-together/memory.json
 /10-wrap-up/10.2-all-together/traces.jsonl

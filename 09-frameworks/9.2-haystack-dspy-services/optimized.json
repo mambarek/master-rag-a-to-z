@@ -1,0 +1,40 @@
+{
+  "respond": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You answer questions about the handbook of Northwind Ltd.\nevidence: Copy the sentences from the sources that answer the question, word for word.\nEach sentence on its own. If there is none, the list stays empty.\nin_handbook: true only if the evidence covers exactly the thing asked about,\nnot just a similar one.\nanswer: at most two short sentences from the sources, with the source number like [1].\nIf false, it stays empty.",
+      "fields": [
+        {
+          "prefix": "Sources:",
+          "description": "${sources}"
+        },
+        {
+          "prefix": "Question:",
+          "description": "${question}"
+        },
+        {
+          "prefix": "Evidence:",
+          "description": "${evidence}"
+        },
+        {
+          "prefix": "In Handbook:",
+          "description": "${in_handbook}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}
